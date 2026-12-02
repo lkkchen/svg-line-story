@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.1",
   "theme": "A seed meets spring",
-  "title": "A line into spring",
+  "title": "Draw the spring",
   "subtitle": "A LINE INTO SPRING",
-  "prologue": "A line grows slowly and leads us into spring.",
-  "epilogue": "May every stretch of the road find something in bloom.",
+  "prologue": "A slowly growing line carries us into spring.",
+  "epilogue": "May every stretch of the line find something in bloom.",
   "duration": 32,
   "canvas": {
     "width": 750,
@@ -26,6 +26,12 @@
     "initialPercent": 120,
     "aheadUnits": 370
   },
+  "backgroundShapes": [
+    {"cx": 626, "cy": 308, "rx": 255, "ry": 275, "fill": "sky", "opacity": 0.41},
+    {"cx": 65, "cy": 1790, "rx": 185, "ry": 240, "fill": "light", "opacity": 0.44},
+    {"cx": 618, "cy": 2820, "rx": 225, "ry": 290, "fill": "sky", "opacity": 0.3}
+  ],
+  "backgroundFlourishes": [[70, 653], [607, 1710], [70, 3160]],
   "chapters": [
     {
       "id": "awakening",
@@ -40,17 +46,17 @@
       ],
       "headline": [
         "Some stories",
-        "begin with a seed."
+        "start from a seed."
       ],
       "captionAt": [
         77,
         1070
       ],
       "caption": [
-        "Plant a small hope",
-        "quietly into the day."
+        "a small hope,",
+        "planted quietly into the days."
       ],
-      "storyBeat": "The pencil comes down. A blue line rounds the valley, touches a small seed, and the first sprout wakes.",
+      "storyBeat": "The brush comes down. A blue line goes around the valley, touches a small seed, and the first sprout wakes.",
       "route": [
         {
           "hit": "pencil"
@@ -139,8 +145,8 @@
         1480
       ],
       "headline": [
-        "Wait for one flower",
-        "to open slowly."
+        "A flower,",
+        "Opens slow."
       ],
       "captionAt": [
         74,
@@ -148,9 +154,9 @@
       ],
       "caption": [
         "When the wind passes,",
-        "even the line grows soft."
+        "Even the line grows soft."
       ],
-      "storyBeat": "The blue curve passes through grass and a butterfly, meets the stem, and the petals wake as if in a spring wind.",
+      "storyBeat": "A blue curve passes grasses and a flying butterfly, joins the stem, and the petals wake in a spring wind.",
       "route": [
         {
           "hit": "seedlet"
@@ -237,7 +243,7 @@
     {
       "id": "journey",
       "number": "03",
-      "title": "Setting out",
+      "title": "The journey",
       "english": "THE JOURNEY",
       "start": 20.1,
       "duration": 11.9,
@@ -246,7 +252,7 @@
         2550
       ],
       "headline": [
-        "Carry spring",
+        "Carry the spring",
         "somewhere far."
       ],
       "captionAt": [
@@ -254,8 +260,8 @@
         3235
       ],
       "caption": [
-        "Take a little light",
-        "and go on slowly."
+        "carrying a little light,",
+        "slowly forward."
       ],
       "storyBeat": "The curve becomes a long river, lifts a paper boat, and stays with it through sunlight and hills to the horizon.",
       "route": [

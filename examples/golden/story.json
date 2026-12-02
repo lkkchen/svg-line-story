@@ -1,0 +1,532 @@
+{
+  "schemaVersion": "1.2",
+  "theme": "Grandmother's sewing machine",
+  "title": "Sewn 40 years",
+  "masthead": "FAMILY THREAD   /   NO. 01",
+  "subtitle": "ONE THREAD, FORTY YEARS",
+  "prologue": [
+    "Grandmother's sewing machine,",
+    "It reached this home seventeen years before I did."
+  ],
+  "epilogue": "The thread did not break. It only changed hands.",
+  "signature": "ONE THREAD. THREE HANDS.",
+  "duration": 33,
+  "paletteName": "cafe",
+  "arc": "timeline",
+  "canvas": {
+    "width": 750,
+    "height": 4100,
+    "background": "#F6EFE6"
+  },
+  "palette": {
+    "ink": "#3A291F",
+    "sage": "#6F7D52",
+    "orange": "#C47A3A",
+    "rose": "#E4C2A4",
+    "sky": "#EFE2D2",
+    "light": "#E9DCCB"
+  },
+  "pathTension": 0.96,
+  "grow": {
+    "baseUnits": 450,
+    "spacerUnits": 180,
+    "initialPercent": 120,
+    "aheadUnits": 380
+  },
+  "customMotifs": {
+    "spool": {
+      "anchorLocal": [
+        162,
+        150
+      ],
+      "svg": "<ellipse cx=\"100\" cy=\"186\" rx=\"52\" ry=\"7\" fill=\"{{light}}\" stroke=\"none\"/><rect x=\"68\" y=\"68\" width=\"64\" height=\"94\" fill=\"{{orange}}\" stroke-width=\"3\"/><path d=\"M68 86H132M68 102H132M68 118H132M68 134H132M68 150H132\" fill=\"none\" stroke-width=\"1.3\" opacity=\".5\"/><path d=\"M74 76V156\" fill=\"none\" stroke=\"{{paper}}\" stroke-width=\"3\" opacity=\".6\"/><rect x=\"56\" y=\"158\" width=\"88\" height=\"22\" rx=\"6\" fill=\"{{rose}}\" stroke-width=\"3\"/><rect x=\"56\" y=\"50\" width=\"88\" height=\"22\" rx=\"6\" fill=\"{{rose}}\" stroke-width=\"3\"/><path d=\"M66 172h30M110 172h24M70 60h22M106 60h28\" fill=\"none\" stroke-width=\"1.3\" opacity=\".55\"/><ellipse cx=\"100\" cy=\"50\" rx=\"14\" ry=\"4\" fill=\"{{ink}}\" stroke-width=\"1.5\"/><path d=\"M132 120Q156 124 162 150\" fill=\"none\" stroke=\"{{ink}}\" stroke-width=\"2.6\"/>"
+    },
+    "sewing-machine": {
+      "anchorLocal": [
+        50,
+        138
+      ],
+      "svg": "<ellipse cx=\"100\" cy=\"178\" rx=\"96\" ry=\"8\" fill=\"{{light}}\" stroke=\"none\"/><path d=\"M4 150H196V166H4Z\" fill=\"{{rose}}\" stroke-width=\"3\"/><path d=\"M10 158h46M74 158h58M150 158h40\" fill=\"none\" stroke-width=\"1.3\" opacity=\".5\"/><path d=\"M36 72V50Q36 34 52 34H160Q176 34 176 50V72Z\" fill=\"{{ink}}\" stroke-width=\"3\"/><path d=\"M140 70V134H170V70Z\" fill=\"{{ink}}\" stroke-width=\"3\"/><path d=\"M20 150V140Q20 134 26 134H178Q184 134 184 140V150Z\" fill=\"{{ink}}\" stroke-width=\"3\"/><path d=\"M36 70H62V108H36Z\" fill=\"{{ink}}\" stroke-width=\"3\"/><path d=\"M46 46Q100 38 164 46M46 64Q100 58 134 64\" fill=\"none\" stroke=\"{{orange}}\" stroke-width=\"1.5\"/><path d=\"M92 56q-10-10-17-4q2 8 17 4q-10 4-12 10q7 4 12-10ZM92 56q10-10 17-4q-2 8-17 4q10 4 12 10q-7 4-12-10Z\" fill=\"{{orange}}\" stroke=\"none\"/><text x=\"114\" y=\"61\" font-size=\"11\" font-family=\"'Songti SC','STSong',serif\" fill=\"{{orange}}\" stroke=\"none\">Butterfly</text><path d=\"M120 34V20M112 20h16\" fill=\"none\" stroke-width=\"2.4\"/><rect x=\"26\" y=\"134\" width=\"44\" height=\"6\" rx=\"2\" fill=\"{{sky}}\" stroke-width=\"1.5\"/><path d=\"M8 150L22 138H112L100 150Z\" fill=\"{{sage}}\" stroke-width=\"2.4\"/><g fill=\"none\" stroke=\"{{paper}}\" stroke-width=\"2\" opacity=\"0\"><path d=\"M58 144h6\"/><set attributeName=\"opacity\" to=\"1\" begin=\"{{cue+0.2}}\"/></g><g fill=\"none\" stroke=\"{{paper}}\" stroke-width=\"2\" opacity=\"0\"><path d=\"M70 144h6\"/><set attributeName=\"opacity\" to=\"1\" begin=\"{{cue+0.45}}\"/></g><g fill=\"none\" stroke=\"{{paper}}\" stroke-width=\"2\" opacity=\"0\"><path d=\"M82 144h6\"/><set attributeName=\"opacity\" to=\"1\" begin=\"{{cue+0.7}}\"/></g><g fill=\"none\" stroke=\"{{paper}}\" stroke-width=\"2\" opacity=\"0\"><path d=\"M94 144h6\"/><set attributeName=\"opacity\" to=\"1\" begin=\"{{cue+0.95}}\"/></g><g><path d=\"M48 108V128\" fill=\"none\" stroke-width=\"3.2\"/><path d=\"M50 126V138\" fill=\"none\" stroke-width=\"1.6\"/><animateTransform attributeName=\"transform\" type=\"translate\" values=\"0 0;0 5;0 0\" dur=\"0.24s\" begin=\"{{cue}}\" repeatCount=\"5\"/></g><g><circle cx=\"178\" cy=\"84\" r=\"20\" fill=\"{{sky}}\" stroke-width=\"3\"/><path d=\"M178 66V102M160 84H196M165 71L191 97M191 71L165 97\" fill=\"none\" stroke-width=\"1.5\"/><circle cx=\"178\" cy=\"84\" r=\"4.5\" fill=\"{{orange}}\" stroke-width=\"1.5\"/><animateTransform attributeName=\"transform\" type=\"rotate\" values=\"0 178 84;720 178 84\" keyTimes=\"0;1\" calcMode=\"spline\" keySplines=\"0.2 0.6 0.35 1\" dur=\"2.6s\" begin=\"{{cue}}\" fill=\"freeze\" restart=\"never\"/></g>"
+    },
+    "cookie-tin": {
+      "svg": "<ellipse cx=\"100\" cy=\"182\" rx=\"72\" ry=\"7\" fill=\"{{light}}\" stroke=\"none\"/><ellipse cx=\"130\" cy=\"72\" rx=\"60\" ry=\"16\" transform=\"rotate(-16 130 72)\" fill=\"{{sage}}\" stroke-width=\"3\"/><path d=\"M86 64q14-10 30 0q-15 8-30 0Z\" transform=\"rotate(-16 130 72)\" fill=\"{{paper}}\" stroke-width=\"1.4\"/><path d=\"M34 110V168Q100 188 166 168V110Z\" fill=\"{{sage}}\" stroke-width=\"3\"/><ellipse cx=\"100\" cy=\"110\" rx=\"66\" ry=\"16\" fill=\"{{paper}}\" stroke-width=\"3\"/><rect x=\"58\" y=\"88\" width=\"16\" height=\"22\" rx=\"2\" fill=\"{{rose}}\" stroke-width=\"2\"/><rect x=\"122\" y=\"86\" width=\"16\" height=\"24\" rx=\"2\" fill=\"{{orange}}\" stroke-width=\"2\"/><circle cx=\"98\" cy=\"106\" r=\"7\" fill=\"{{rose}}\" stroke-width=\"1.6\"/><circle cx=\"96\" cy=\"105\" r=\"1.2\" fill=\"{{ink}}\" stroke=\"none\"/><circle cx=\"100\" cy=\"107\" r=\"1.2\" fill=\"{{ink}}\" stroke=\"none\"/><path d=\"M40 130Q100 146 160 130\" fill=\"none\" stroke=\"{{orange}}\" stroke-width=\"2.2\"/><path d=\"M44 152Q100 166 156 152\" fill=\"none\" stroke=\"{{paper}}\" stroke-width=\"1.6\" stroke-dasharray=\"4 5\"/>"
+    },
+    "scissors": {
+      "svg": "<ellipse cx=\"100\" cy=\"184\" rx=\"50\" ry=\"6\" fill=\"{{light}}\" stroke=\"none\"/><path d=\"M100 104L46 24Q42 18 48 20L110 96Z\" fill=\"{{sky}}\" stroke-width=\"2.6\"/><path d=\"M100 104L154 24Q158 18 152 20L90 96Z\" fill=\"{{paper}}\" stroke-width=\"2.6\"/><path d=\"M92 110L80 124M108 110L120 124\" fill=\"none\" stroke-width=\"4\"/><ellipse cx=\"74\" cy=\"144\" rx=\"18\" ry=\"24\" transform=\"rotate(24 74 144)\" fill=\"{{orange}}\" stroke-width=\"3\"/><ellipse cx=\"74\" cy=\"144\" rx=\"8\" ry=\"13\" transform=\"rotate(24 74 144)\" fill=\"{{paper}}\" stroke-width=\"2\"/><ellipse cx=\"126\" cy=\"144\" rx=\"18\" ry=\"24\" transform=\"rotate(-24 126 144)\" fill=\"{{orange}}\" stroke-width=\"3\"/><ellipse cx=\"126\" cy=\"144\" rx=\"8\" ry=\"13\" transform=\"rotate(-24 126 144)\" fill=\"{{paper}}\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"102\" r=\"4.5\" fill=\"{{ink}}\" stroke-width=\"1.4\"/>"
+    },
+    "tape-measure": {
+      "svg": "<path d=\"M14 80Q56 30 100 80T186 80\" fill=\"none\" stroke=\"{{ink}}\" stroke-width=\"22\"/><path d=\"M14 80Q56 30 100 80T186 80\" fill=\"none\" stroke=\"{{rose}}\" stroke-width=\"16\"/><path d=\"M14 80Q56 30 100 80T186 80\" fill=\"none\" stroke=\"{{ink}}\" stroke-width=\"6\" stroke-dasharray=\"1.4 9\"/><path d=\"M40 150Q90 112 150 150\" fill=\"none\" stroke=\"{{ink}}\" stroke-width=\"22\"/><path d=\"M40 150Q90 112 150 150\" fill=\"none\" stroke=\"{{rose}}\" stroke-width=\"16\"/><path d=\"M40 150Q90 112 150 150\" fill=\"none\" stroke=\"{{ink}}\" stroke-width=\"6\" stroke-dasharray=\"1.4 9\"/><rect x=\"150\" y=\"140\" width=\"14\" height=\"22\" rx=\"2\" fill=\"{{sky}}\" stroke-width=\"2.2\"/><path d=\"M186 80Q196 110 150 150\" fill=\"none\" stroke-width=\"2\" stroke-dasharray=\"3 5\"/><text x=\"44\" y=\"112\" font-size=\"14\" font-family=\"Menlo, Consolas, monospace\" fill=\"{{ink}}\" stroke=\"none\">10</text><text x=\"114\" y=\"112\" font-size=\"14\" font-family=\"Menlo, Consolas, monospace\" fill=\"{{ink}}\" stroke=\"none\">20</text>"
+    },
+    "enamel-mug": {
+      "svg": "<ellipse cx=\"100\" cy=\"182\" rx=\"48\" ry=\"6\" fill=\"{{light}}\" stroke=\"none\"/><path d=\"M138 122Q166 122 163 145Q160 163 133 158\" fill=\"none\" stroke-width=\"3.2\"/><path d=\"M62 110H138L132 172Q100 184 68 172Z\" fill=\"{{paper}}\" stroke-width=\"3\"/><ellipse cx=\"100\" cy=\"110\" rx=\"38\" ry=\"8\" fill=\"{{orange}}\" stroke-width=\"2.4\"/><path d=\"M66 150Q100 160 134 150\" fill=\"none\" stroke=\"{{sage}}\" stroke-width=\"3\"/><text x=\"74\" y=\"138\" font-size=\"11\" font-family=\"'Songti SC','STSong',serif\" fill=\"{{orange}}\" stroke=\"none\">Serve the people</text><path d=\"M64 112Q100 124 136 112\" fill=\"none\" stroke=\"{{sky}}\" stroke-width=\"2\"/><path d=\"M122 120V160\" fill=\"none\" stroke=\"{{light}}\" stroke-width=\"3\"/><path d=\"M72 166q5-7 11-2q-4 5-11 2Z\" fill=\"{{ink}}\" stroke-width=\"1.2\"/>"
+    },
+    "treadle": {
+      "anchorLocal": [
+        160,
+        172
+      ],
+      "svg": "<ellipse cx=\"100\" cy=\"186\" rx=\"92\" ry=\"7\" fill=\"{{light}}\" stroke=\"none\"/><path d=\"M62 34L120 -6\" fill=\"none\" stroke=\"{{orange}}\" stroke-width=\"2.4\"/><path d=\"M30 18L48 182M170 18L152 182\" fill=\"none\" stroke-width=\"6\"/><path d=\"M38 96H162\" fill=\"none\" stroke-width=\"5\"/><path d=\"M40 104q20 16 40 0t40 0t40 0\" fill=\"none\" stroke-width=\"2.2\"/><g><circle cx=\"62\" cy=\"68\" r=\"34\" fill=\"none\" stroke-width=\"5\"/><path d=\"M62 34V102M28 68H96M38 44L86 92M86 44L38 92\" fill=\"none\" stroke-width=\"1.8\"/><circle cx=\"62\" cy=\"68\" r=\"6\" fill=\"{{orange}}\" stroke-width=\"1.6\"/><animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 62 68\" to=\"360 62 68\" dur=\"3.2s\" begin=\"{{cue}}\" repeatCount=\"indefinite\"/></g><path d=\"M62 68L100 150\" fill=\"none\" stroke-width=\"3\"/><g><path d=\"M40 150H160L168 172H32Z\" fill=\"{{rose}}\" stroke-width=\"3\"/><path d=\"M56 158h88M50 165h100\" fill=\"none\" stroke-width=\"1.4\" opacity=\".6\"/><animateTransform attributeName=\"transform\" type=\"rotate\" values=\"0 100 160;-4 100 160;0 100 160\" dur=\"0.5s\" begin=\"{{cue}}\" repeatCount=\"6\"/></g>"
+    },
+    "school-uniform": {
+      "anchorLocal": [
+        18,
+        150
+      ],
+      "svg": "<g><animateTransform attributeName=\"transform\" type=\"rotate\" values=\"-5 100 10;4 100 10;-1.5 100 10;0 100 10\" keyTimes=\"0;.34;.67;1\" calcMode=\"spline\" keySplines=\"0.4 0 0.2 1; 0.3 0 0.3 1; 0.2 0 0.25 1\" begin=\"{{cue}}\" dur=\"2.4s\" fill=\"freeze\" restart=\"never\"/><path d=\"M100 32V18Q100 8 108 8Q116 8 114 16\" fill=\"none\" stroke-width=\"2.6\"/><path d=\"M58 46L20 140L44 150L72 84Z\" fill=\"{{sage}}\" stroke-width=\"3\"/><path d=\"M142 46L180 140L156 150L128 84Z\" fill=\"{{sage}}\" stroke-width=\"3\"/><path d=\"M52 62L30 132M148 62L170 132\" fill=\"none\" stroke=\"{{paper}}\" stroke-width=\"5\"/><path d=\"M58 46Q100 36 142 46L146 178H54Z\" fill=\"{{sage}}\" stroke-width=\"3\"/><path d=\"M48 44L100 30 152 44\" fill=\"none\" stroke=\"{{orange}}\" stroke-width=\"4.5\"/><path d=\"M84 42L100 64 116 42Z\" fill=\"{{paper}}\" stroke-width=\"2.4\"/><path d=\"M100 64V178\" fill=\"none\" stroke-width=\"2\"/><path d=\"M104 70V174\" fill=\"none\" stroke-width=\"1.2\" stroke-dasharray=\"2 4\"/><rect x=\"64\" y=\"78\" width=\"28\" height=\"13\" rx=\"2\" fill=\"{{paper}}\" stroke-width=\"1.6\"/><text x=\"67\" y=\"88.5\" font-size=\"8.5\" font-family=\"'Songti SC','STSong',serif\" fill=\"{{ink}}\" stroke=\"none\">Class 3 (2)</text><circle cx=\"126\" cy=\"84\" r=\"8\" fill=\"{{orange}}\" stroke-width=\"1.8\"/><path d=\"M64 132h26v22h-26Z\" fill=\"none\" stroke-width=\"1.8\"/><path d=\"M18 132L42 140L37 157L13 149Z\" fill=\"{{orange}}\" stroke-width=\"2.4\"/><path d=\"M20 137l18 6M17 146l18 6\" fill=\"none\" stroke=\"{{paper}}\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><path d=\"M150 96l14-4 6 14-14 4Z\" fill=\"{{rose}}\" stroke-width=\"2\"/><path d=\"M110 156h22v16h-22Z\" fill=\"{{rose}}\" stroke-width=\"2\"/><path d=\"M112 160h18M112 167h18\" fill=\"none\" stroke-width=\"1.2\" stroke-dasharray=\"2 3\"/></g>"
+    },
+    "schoolbag": {
+      "svg": "<ellipse cx=\"100\" cy=\"184\" rx=\"64\" ry=\"7\" fill=\"{{light}}\" stroke=\"none\"/><path d=\"M74 58Q74 30 100 30Q126 30 126 58\" fill=\"none\" stroke-width=\"5\"/><rect x=\"38\" y=\"56\" width=\"124\" height=\"124\" rx=\"18\" fill=\"{{rose}}\" stroke-width=\"3\"/><path d=\"M38 74Q38 56 56 56H144Q162 56 162 74V112Q100 126 38 112Z\" fill=\"{{sky}}\" stroke-width=\"3\"/><rect x=\"90\" y=\"104\" width=\"20\" height=\"16\" rx=\"3\" fill=\"{{orange}}\" stroke-width=\"2.2\"/><rect x=\"60\" y=\"136\" width=\"80\" height=\"30\" rx=\"4\" fill=\"none\" stroke-width=\"2\"/><text x=\"70\" y=\"157\" font-size=\"15\" font-family=\"'Songti SC','STSong',serif\" fill=\"{{ink}}\" stroke=\"none\">Study hard</text><path d=\"M50 70q50 10 100 0\" fill=\"none\" stroke-width=\"1.4\" stroke-dasharray=\"3 4\"/>"
+    },
+    "button-jar": {
+      "svg": "<ellipse cx=\"100\" cy=\"184\" rx=\"52\" ry=\"6\" fill=\"{{light}}\" stroke=\"none\"/><rect x=\"58\" y=\"34\" width=\"84\" height=\"22\" rx=\"4\" fill=\"{{orange}}\" stroke-width=\"3\"/><path d=\"M64 56H136Q150 70 150 92V166Q150 180 136 180H64Q50 180 50 166V92Q50 70 64 56Z\" fill=\"{{paper}}\" stroke-width=\"3\"/><circle cx=\"78\" cy=\"160\" r=\"10\" fill=\"{{rose}}\" stroke-width=\"2\"/><circle cx=\"104\" cy=\"162\" r=\"9\" fill=\"{{sage}}\" stroke-width=\"2\"/><circle cx=\"126\" cy=\"158\" r=\"10\" fill=\"{{orange}}\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"140\" r=\"8\" fill=\"{{ink}}\" stroke-width=\"2\"/><circle cx=\"116\" cy=\"138\" r=\"9\" fill=\"{{rose}}\" stroke-width=\"2\"/><path d=\"M76 158h4M102 160h4M124 156h4M114 136h4\" fill=\"none\" stroke-width=\"1.6\"/><rect x=\"66\" y=\"88\" width=\"68\" height=\"26\" rx=\"3\" fill=\"{{sky}}\" stroke-width=\"2\"/><text x=\"84\" y=\"107\" font-size=\"15\" font-family=\"'Songti SC','STSong',serif\" fill=\"{{ink}}\" stroke=\"none\">buttons</text><path d=\"M60 70V130\" fill=\"none\" stroke=\"{{sky}}\" stroke-width=\"4\"/>"
+    },
+    "alarm-clock": {
+      "svg": "<ellipse cx=\"100\" cy=\"186\" rx=\"56\" ry=\"6\" fill=\"{{light}}\" stroke=\"none\"/><path d=\"M66 162L52 184M134 162L148 184\" fill=\"none\" stroke-width=\"4\"/><path d=\"M44 52A26 26 0 0 1 82 30Z\" fill=\"{{orange}}\" stroke-width=\"3\"/><path d=\"M156 52A26 26 0 0 0 118 30Z\" fill=\"{{orange}}\" stroke-width=\"3\"/><path d=\"M100 40V30M92 30h16\" fill=\"none\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"108\" r=\"64\" fill=\"{{rose}}\" stroke-width=\"3.2\"/><circle cx=\"100\" cy=\"108\" r=\"50\" fill=\"{{paper}}\" stroke-width=\"2.2\"/><path d=\"M100 64v8M100 144v8M56 108h8M136 108h8\" fill=\"none\" stroke-width=\"2.2\"/><path d=\"M100 108V136M100 108L82 92\" fill=\"none\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"108\" r=\"4\" fill=\"{{orange}}\" stroke-width=\"1.4\"/><text x=\"86\" y=\"92\" font-size=\"12\" font-family=\"Menlo, Consolas, monospace\" fill=\"{{ink}}\" stroke=\"none\">6:30</text><path d=\"M28 40l-12-8M24 62H8M172 40l12-8M176 62h16\" fill=\"none\" stroke=\"{{orange}}\" stroke-width=\"2.4\"/>"
+    },
+    "video-phone": {
+      "anchorLocal": [
+        148,
+        100
+      ],
+      "svg": "<ellipse cx=\"100\" cy=\"190\" rx=\"54\" ry=\"6\" fill=\"{{light}}\" stroke=\"none\"/><rect x=\"52\" y=\"8\" width=\"96\" height=\"176\" rx=\"14\" fill=\"{{ink}}\" stroke-width=\"3\"/><rect x=\"60\" y=\"22\" width=\"80\" height=\"148\" rx=\"6\" fill=\"{{sky}}\" stroke-width=\"1.6\"/><path d=\"M64 170Q66 124 100 118Q134 124 136 170Z\" fill=\"{{sage}}\" stroke-width=\"2.4\"/><circle cx=\"100\" cy=\"66\" r=\"14\" fill=\"{{light}}\" stroke-width=\"2.2\"/><circle cx=\"100\" cy=\"88\" r=\"22\" fill=\"{{rose}}\" stroke-width=\"2.6\"/><path d=\"M80 78Q100 62 120 78\" fill=\"{{light}}\" stroke-width=\"2.2\"/><circle cx=\"92\" cy=\"88\" r=\"6.5\" fill=\"none\" stroke-width=\"1.8\"/><circle cx=\"108\" cy=\"88\" r=\"6.5\" fill=\"none\" stroke-width=\"1.8\"/><path d=\"M98.5 88h3M92 102q8 6 16 0\" fill=\"none\" stroke-width=\"1.8\"/><circle cx=\"86\" cy=\"98\" r=\"3\" fill=\"{{orange}}\" stroke=\"none\" opacity=\".7\"/><circle cx=\"114\" cy=\"98\" r=\"3\" fill=\"{{orange}}\" stroke=\"none\" opacity=\".7\"/><rect x=\"114\" y=\"28\" width=\"20\" height=\"28\" rx=\"3\" fill=\"{{paper}}\" stroke-width=\"1.6\"/><circle cx=\"124\" cy=\"38\" r=\"5\" fill=\"{{rose}}\" stroke-width=\"1.2\"/><path d=\"M116 56q8-10 16 0\" fill=\"{{orange}}\" stroke-width=\"1.2\"/><circle cx=\"100\" cy=\"160\" r=\"8\" fill=\"{{orange}}\" stroke-width=\"2\"/><path d=\"M96 160h8\" fill=\"none\" stroke=\"{{paper}}\" stroke-width=\"2\"/>"
+    },
+    "needle-hands": {
+      "anchorLocal": [
+        62,
+        32
+      ],
+      "svg": "<ellipse cx=\"100\" cy=\"188\" rx=\"90\" ry=\"8\" fill=\"{{light}}\" stroke=\"none\"/><path d=\"M128 140L118 112M160 138L168 112M146 134V108\" fill=\"none\" stroke-width=\"1.8\"/><circle cx=\"118\" cy=\"110\" r=\"4.5\" fill=\"{{rose}}\" stroke-width=\"1.4\"/><circle cx=\"168\" cy=\"110\" r=\"4.5\" fill=\"{{sky}}\" stroke-width=\"1.4\"/><circle cx=\"146\" cy=\"106\" r=\"4.5\" fill=\"{{sage}}\" stroke-width=\"1.4\"/><ellipse cx=\"146\" cy=\"160\" rx=\"42\" ry=\"27\" fill=\"{{orange}}\" stroke-width=\"3\"/><path d=\"M146 134V186M122 140Q134 160 124 182M170 140Q158 160 168 182\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M134 136l12-9 12 9-12 5Z\" fill=\"{{sage}}\" stroke-width=\"2\"/><path d=\"M100 178h16M128 178h16\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"176\" r=\"11\" fill=\"{{paper}}\" stroke-width=\"2.4\"/><circle cx=\"136\" cy=\"176\" r=\"11\" fill=\"{{paper}}\" stroke-width=\"2.4\"/><path d=\"M121 175q4-4 4 0M99 172L84 166M147 172L160 164\" fill=\"none\" stroke-width=\"2\"/><path d=\"M62 102V30\" fill=\"none\" stroke-width=\"2.6\"/><ellipse cx=\"62\" cy=\"34\" rx=\"2.4\" ry=\"6\" fill=\"{{paper}}\" stroke-width=\"1.6\"/><path d=\"M64.5 50V84\" fill=\"none\" stroke=\"{{paper}}\" stroke-width=\"1\"/><path d=\"M14 198L22 146Q42 156 66 140L76 198Z\" fill=\"{{sage}}\" stroke-width=\"3\"/><path d=\"M20 162Q44 170 72 156\" fill=\"none\" stroke=\"{{paper}}\" stroke-width=\"4\"/><path d=\"M22 146Q16 118 34 108L58 104Q70 106 68 118L66 140Q60 150 40 152Z\" fill=\"{{rose}}\" stroke-width=\"3\"/><path d=\"M40 116q10-2 20 0M38 128q12-2 26 0M40 140q10-2 20 0\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M54 106Q50 88 60 84Q68 84 66 100Z\" fill=\"{{rose}}\" stroke-width=\"2.6\"/><path d=\"M84 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z\" fill=\"{{orange}}\" stroke-width=\"1.4\"/>"
+    },
+    "covered-machine": {
+      "svg": "<ellipse cx=\"100\" cy=\"184\" rx=\"94\" ry=\"7\" fill=\"{{light}}\" stroke=\"none\"/><path d=\"M4 158H196V172H4Z\" fill=\"{{rose}}\" stroke-width=\"3\"/><path d=\"M26 158Q22 78 70 62Q100 54 136 62Q178 78 174 158Z\" fill=\"{{paper}}\" stroke-width=\"3\"/><path d=\"M26 158q8 10 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t14 0\" fill=\"none\" stroke-width=\"2\"/><path d=\"M40 118Q100 104 160 118\" fill=\"none\" stroke=\"{{orange}}\" stroke-width=\"1.8\" stroke-dasharray=\"2 6\"/><circle cx=\"100\" cy=\"98\" r=\"12\" fill=\"{{rose}}\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"98\" r=\"4\" fill=\"{{orange}}\" stroke=\"none\"/><path d=\"M100 86v-8M100 110v8M88 98h-8M112 98h8\" fill=\"none\" stroke=\"{{sage}}\" stroke-width=\"2\"/><path d=\"M162 96q12-6 14 10\" fill=\"none\" stroke-width=\"2\"/>"
+    }
+  },
+  "chapters": [
+    {
+      "id": "dowry",
+      "number": "01",
+      "title": "Dowry",
+      "english": "THE DOWRY 1983",
+      "role": "Start",
+      "emphasis": "ink",
+      "motion": "draw",
+      "start": 1.6,
+      "duration": 9.4,
+      "labelAt": [
+        74,
+        600
+      ],
+      "headline": [
+        "The dowry,",
+        "A machine."
+      ],
+      "captionAt": [
+        74,
+        1236
+      ],
+      "caption": [
+        "Butterfly, 146 yuan",
+        "Grandpa saved."
+      ],
+      "storyBeat": "The thread pulls off the wooden spool, enters the machine head, drops from the needle onto cloth, and sews the first row of stitches.",
+      "route": [
+        {
+          "hit": "spool"
+        },
+        [
+          610,
+          760
+        ],
+        [
+          440,
+          872
+        ],
+        [
+          328,
+          990
+        ],
+        {
+          "hit": "machine"
+        },
+        [
+          560,
+          1250
+        ],
+        [
+          470,
+          1420
+        ]
+      ],
+      "objects": [
+        {
+          "id": "spool",
+          "motif": "spool",
+          "x": 500,
+          "y": 470,
+          "scale": 0.75,
+          "reveal": 0.9,
+          "enter": "drop"
+        },
+        {
+          "id": "machine",
+          "motif": "sewing-machine",
+          "hero": true,
+          "motion": "draw",
+          "x": 300,
+          "y": 880,
+          "scale": 1.5,
+          "reveal": "touch",
+          "leadSeconds": 0.6,
+          "enter": "pop"
+        },
+        {
+          "id": "note-1983",
+          "motif": "note",
+          "text": "1983 · Butterfly brand · dowry",
+          "arrow": "right",
+          "x": 74,
+          "y": 800
+        },
+        {
+          "id": "cookie-tin",
+          "motif": "cookie-tin",
+          "x": 60,
+          "y": 930,
+          "scale": 0.85
+        },
+        {
+          "id": "scissors",
+          "motif": "scissors",
+          "x": 604,
+          "y": 1000,
+          "scale": 0.55,
+          "enter": "slide-right"
+        },
+        {
+          "id": "fabric-scraps",
+          "motif": "confetti",
+          "count": 6,
+          "x": 170,
+          "y": 1110,
+          "scale": 0.6,
+          "z": "back"
+        },
+        {
+          "id": "tape",
+          "motif": "tape-measure",
+          "x": 60,
+          "y": 1300,
+          "scale": 0.8,
+          "enter": "slide-left"
+        },
+        {
+          "id": "mug",
+          "motif": "enamel-mug",
+          "x": 590,
+          "y": 1330,
+          "scale": 0.55
+        },
+        {
+          "id": "mug-steam",
+          "motif": "steam",
+          "x": 595,
+          "y": 1300,
+          "scale": 0.5,
+          "z": "back"
+        },
+        {
+          "id": "spool-glint",
+          "motif": "sparkles",
+          "count": 3,
+          "x": 410,
+          "y": 500,
+          "scale": 0.5,
+          "z": "back"
+        }
+      ]
+    },
+    {
+      "id": "patches",
+      "number": "02",
+      "title": "Patch",
+      "english": "THREE PATCHES 2008",
+      "role": "Along the way",
+      "emphasis": "sage",
+      "motion": "sway",
+      "start": 11.0,
+      "duration": 10.2,
+      "labelAt": [
+        330,
+        1560
+      ],
+      "headline": [
+        "The cuff,",
+        "Mended again"
+      ],
+      "captionAt": [
+        420,
+        2420
+      ],
+      "caption": [
+        "Every morning",
+        "Tap, tap, tap"
+      ],
+      "storyBeat": "The thread goes down, stamps the pedal, climbs the school-uniform cuff, and stops on the stitches of the third patch.",
+      "route": [
+        [
+          470,
+          1420
+        ],
+        [
+          230,
+          1530
+        ],
+        [
+          150,
+          1700
+        ],
+        [
+          360,
+          1850
+        ],
+        {
+          "hit": "treadle"
+        },
+        [
+          250,
+          2080
+        ],
+        {
+          "hit": "uniform"
+        },
+        [
+          300,
+          2330
+        ],
+        [
+          250,
+          2480
+        ],
+        [
+          380,
+          2620
+        ]
+      ],
+      "objects": [
+        {
+          "id": "treadle",
+          "motif": "treadle",
+          "x": 90,
+          "y": 1780,
+          "scale": 0.95,
+          "reveal": "touch",
+          "leadSeconds": 0.4
+        },
+        {
+          "id": "note-dada",
+          "motif": "note",
+          "text": "tap · tap · tap",
+          "arrow": "none",
+          "x": 64,
+          "y": 1992,
+          "size": 22,
+          "mono": false,
+          "color": "orange"
+        },
+        {
+          "id": "pedal-lines",
+          "motif": "speedlines",
+          "x": -10,
+          "y": 1800,
+          "scale": 0.45
+        },
+        {
+          "id": "uniform",
+          "motif": "school-uniform",
+          "hero": true,
+          "motion": "sway",
+          "x": 330,
+          "y": 1960,
+          "scale": 1.45,
+          "reveal": "touch",
+          "leadSeconds": 0.5,
+          "enter": "drop"
+        },
+        {
+          "id": "note-2008",
+          "motif": "note",
+          "text": "2008 · the 3rd patch on the cuff",
+          "arrow": "up",
+          "x": 430,
+          "y": 2250
+        },
+        {
+          "id": "schoolbag",
+          "motif": "schoolbag",
+          "x": 560,
+          "y": 1790,
+          "scale": 0.7
+        },
+        {
+          "id": "button-jar",
+          "motif": "button-jar",
+          "x": 70,
+          "y": 2230,
+          "scale": 0.6
+        },
+        {
+          "id": "alarm-clock",
+          "motif": "alarm-clock",
+          "x": 620,
+          "y": 2100,
+          "scale": 0.5,
+          "ambient": "sway"
+        },
+        {
+          "id": "patch-glint",
+          "motif": "sparkles",
+          "count": 3,
+          "x": 140,
+          "y": 2380,
+          "scale": 0.45,
+          "z": "back"
+        }
+      ]
+    },
+    {
+      "id": "threading",
+      "number": "03",
+      "title": "Threading",
+      "english": "MY TURN 2026",
+      "role": "Now",
+      "emphasis": "orange",
+      "motion": "still",
+      "start": 21.2,
+      "duration": 9.6,
+      "labelAt": [
+        380,
+        2760
+      ],
+      "headline": [
+        "Home now",
+        "My needle"
+      ],
+      "captionAt": [
+        74,
+        3520
+      ],
+      "caption": [
+        "On video,",
+        "Eyes dimmer"
+      ],
+      "storyBeat": "The thread passes grandmother's face on the video call, falls into the eye of the needle in my hand, goes through, and stops.",
+      "route": [
+        [
+          380,
+          2620
+        ],
+        [
+          230,
+          2740
+        ],
+        [
+          300,
+          2900
+        ],
+        {
+          "hit": "phone"
+        },
+        [
+          300,
+          3090
+        ],
+        {
+          "hit": "needle"
+        },
+        [
+          440,
+          3140
+        ]
+      ],
+      "objects": [
+        {
+          "id": "phone",
+          "motif": "video-phone",
+          "x": 60,
+          "y": 2920,
+          "scale": 0.9,
+          "reveal": "touch",
+          "leadSeconds": 0.5,
+          "ambient": "bob"
+        },
+        {
+          "id": "note-2026",
+          "motif": "note",
+          "text": "2026 · video call",
+          "arrow": "none",
+          "x": 60,
+          "y": 3130
+        },
+        {
+          "id": "needle",
+          "motif": "needle-hands",
+          "hero": true,
+          "motion": "still",
+          "x": 300,
+          "y": 3140,
+          "scale": 1.5,
+          "reveal": "touch",
+          "leadSeconds": 0.8,
+          "enter": "fade"
+        },
+        {
+          "id": "note-glasses",
+          "motif": "note",
+          "text": "Reading glasses · 350 degrees",
+          "arrow": "up",
+          "x": 440,
+          "y": 3450
+        },
+        {
+          "id": "needle-glint",
+          "motif": "sparkles",
+          "count": 3,
+          "x": 420,
+          "y": 3040,
+          "scale": 0.5,
+          "z": "back"
+        },
+        {
+          "id": "old-machine",
+          "motif": "covered-machine",
+          "x": 40,
+          "y": 3600,
+          "scale": 0.85
+        },
+        {
+          "id": "spool-again",
+          "motif": "spool",
+          "x": 560,
+          "y": 3560,
+          "scale": 0.6,
+          "enter": "drop"
+        },
+        {
+          "id": "mug-again",
+          "motif": "enamel-mug",
+          "x": 300,
+          "y": 3640,
+          "scale": 0.5
+        },
+        {
+          "id": "mug-again-steam",
+          "motif": "steam",
+          "x": 300,
+          "y": 3607,
+          "scale": 0.5,
+          "z": "back"
+        }
+      ]
+    }
+  ]
+}

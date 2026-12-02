@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """theme_map.py — make an SVG scroll actually use its palette.
 
-Problem: 24 built-in motifs contain 41 hardcoded hex colors
-(a leaf's #C3D6AF, a pencil's #E9B776, and so on). Changing palette
-in story.json only recolors the ink line and the paper. The leaf stays
-spring green. A red-and-white story, or a dark Halloween one, shows it at once.
+The 24 built-in motifs still contain authored hex colors (a leaf's #C3D6AF,
+a pencil's #E9B776). Changing palette in story.json only recolors the ink
+and the paper, so a leaf can stay spring green.
 
-What it does: leave the motif library alone, then remap by hue family after compile.
-  - greens (hue 70–170)       → palette.sage
+This does not edit the motif library. After compile it remaps by hue family:
+  - green (hue 70–170)         → palette.sage
   - warm orange / amber (25–65) → palette.orange
   - pink / coral (330–360, 0–20) → palette.rose
-  - cool gray-blue (170–250)  → palette.sky
-  - bright and low-saturation (cream) → palette.light
-  - dark (L<0.32)             → palette.ink
-The remap keeps the original lightness gaps, so shadows and highlights stay.
-Only the hue and the saturation base change.
+  - cool gray-blue (170–250)   → palette.sky
+  - bright and low saturation   → palette.light
+  - dark (L<0.32)              → palette.ink
+The original lightness gap stays, so shadows and highlights survive. Only the
+hue and saturation base change.
 
 Usage:
   python3 theme_map.py <in.html|svg> <out> --story story.json [--report]
@@ -64,7 +63,7 @@ def remap(color, palette, ref_l=0.62):
     if not target:
         return color, family
     th, tl, ts = colorsys.rgb_to_hls(*hex_to_rgb(target))
-    # Keep the original lightness gap, but clamp it. Otherwise a pale pink collapses toward white and the shape disappears.
+    # Keep the original lightness gap, but clamp it. Pale pink would otherwise go nearly white and the shape would vanish.
     new_l = max(max(0.03, tl - 0.34), min(min(0.97, tl + 0.18), tl + (l - ref_l) * 0.85))
     # Saturation stays at least 45% of the target, so a red stays red instead of fading to gray.
     new_s = max(ts * 0.45, min(1.0, ts * (0.55 + 0.9 * s)))
@@ -106,7 +105,7 @@ def main():
     Path(a.output).write_text(out, encoding="utf8")
 
     if a.report:
-        print("Remapped %d colors (palette: %s)" % (len(mapping), json.dumps(palette, ensure_ascii=False)))
+        print("remapped %d colors (palette: %s)" % (len(mapping), json.dumps(palette, ensure_ascii=False)))
         for fam in sorted(fams):
             items = fams[fam][:6]
             print("  %-6s %2d colors: " % (fam, len(fams[fam])) +
@@ -114,7 +113,7 @@ def main():
         residual = [c for c in set(HEX_RE.findall(out))
                     if classify(colorsys.rgb_to_hls(*hex_to_rgb(c))[0:1] + colorsys.rgb_to_hls(*hex_to_rgb(c))[1:])
                     in ("sage", "orange") and c.upper() not in {v.upper() for v in palette.values()}]
-        print("  Colors still in the green or orange family after remapping: %d" % len(residual))
+        print("  colors still in the green/orange families after mapping: %d" % len(residual))
     print("→ %s" % a.output)
 
 

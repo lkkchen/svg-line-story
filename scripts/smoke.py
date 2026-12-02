@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """smoke.py — headless check for a browser scroll (growth curve, horizontal overflow, console errors).
 
-Structure only, not art direction:
-  · whether body height grows monotonically (a broken spacer jumps)
-  · whether the page scrolls sideways (a grow SVG that is too wide often does)
-  · whether JavaScript reports an error
+Structure only, not a visual judgment:
+  · body height grows monotonically (a broken spacer jumps)
+  · no horizontal scroll (an oversized growth svg often causes it)
+  · no JavaScript errors
 Prints JSON to stdout.
 """
 import asyncio
@@ -61,7 +61,7 @@ async def probe(path, times, width=440, height=900):
 
 def main():
     if len(sys.argv) < 2:
-        sys.exit("Usage: smoke.py <html> [seconds,seconds,...]")
+        sys.exit("usage: smoke.py <html> [seconds,seconds,...]")
     times = TIMES
     if len(sys.argv) > 2:
         times = [float(x) for x in sys.argv[2].split(",")]

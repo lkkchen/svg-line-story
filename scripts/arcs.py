@@ -4,7 +4,7 @@
 These are story skeletons, not visual styles. Ads arcs that end on a call to
 action are intentionally absent: the scroll stays a line that arrives somewhere.
 Usage:
-  python3 scripts/arcs.py --suggest 'how a city changes'
+  python3 scripts/arcs.py --suggest 'a city across the years'
 """
 from __future__ import annotations
 import argparse, copy, json, re
@@ -12,7 +12,7 @@ import argparse, copy, json, re
 ARCS = [
     {
         'id': 'three_act', 'order': 0, 'name': 'Three acts',
-        'line': 'One line completes a change, and the ending returns to the opening object or feeling',
+        'line': 'The same line completes one change, and the ending returns to the opening object or feeling',
         'fits': [],
         'roles': ['Cause', 'Turn', 'Echo'],
         'emphasis': ['sage', 'orange', 'ink'],
@@ -20,32 +20,32 @@ ARCS = [
     },
     {
         'id': 'timeline', 'order': 1, 'name': 'Timeline',
-        'line': 'One line means time moving forward, never jumping back',
-        'fits': ['history', 'changes', 'origin', 'evolution', 'lifetime', 'the past', 'the future', 'growing up'],
-        'roles': ['Start', 'Passing through', 'This moment'],
+        'line': 'The same line is time moving forward. It does not jump backward',
+        'fits': ['history', 'change', 'origin', 'years', 'lifetime', 'past', 'future', 'growth'],
+        'roles': ['Start', 'Along the way', 'Now'],
         'emphasis': ['ink', 'sage', 'orange'],
         'motions': ['draw', 'sway', 'still'],
     },
     {
         'id': 'man_in_hole', 'order': 2, 'name': 'Fall and climb',
-        'line': 'The line sinks first, then rises higher than where it began',
-        'fits': ['failure', 'loss', 'lost', 'trouble', 'again', 'return', 'recovery', 'low point', 'fall'],
+        'line': 'The line sinks first, then rises higher than where it started',
+        'fits': ['failure', 'loss', 'lost', 'stuck', 'return', 'heal', 'fall'],
         'roles': ['Steady', 'The fall', 'Climbing out'],
         'emphasis': ['sage', 'ink', 'orange'],
         'motions': ['sway', 'draw', 'pop'],
     },
     {
-        'id': 'myth_buster', 'order': 3, 'name': 'Myth busting',
-        'line': 'The line first passes through something that looks true, then turns toward the real cause',
-        'fits': ['myth', 'actually', 'truth', 'rumor', 'everyone thinks'],
-        'roles': ['What people think', 'Not so', 'Therefore'],
+        'id': 'myth_buster', 'order': 3, 'name': 'Myth',
+        'line': 'The line passes through something that looks true, then turns toward the real cause',
+        'fits': ['myth', 'actually', 'truth', 'rumor', 'mistake'],
+        'roles': ['People think', 'Not so', 'Therefore'],
         'emphasis': ['rose', 'ink', 'orange'],
         'motions': ['still', 'draw', 'pop'],
     },
     {
-        'id': 'how_it_works', 'order': 4, 'name': 'How it works',
-        'line': 'The line passes through the steps in real order, without showing the ending first',
-        'fits': ['how', 'why it works', 'principle', 'steps', 'method', 'making'],
+        'id': 'how_it_works', 'order': 4, 'name': 'How it happens',
+        'line': 'The line passes through the steps in real order. It does not give the ending first',
+        'fits': ['how', 'why', 'steps', 'method', 'make'],
         'roles': ['First sight', 'The middle step', 'So this is why'],
         'emphasis': ['orange', 'sage', 'ink'],
         'motions': ['pop', 'draw', 'still'],
@@ -53,8 +53,8 @@ ARCS = [
     {
         'id': 'story_spine', 'order': 5, 'name': 'Story spine',
         'line': 'The line leaves a repeated day once, then returns to a day that has changed',
-        'fits': ['every day', 'until', 'once upon', 'from then on', 'suddenly', 'one day'],
-        'roles': ['Every day', 'Until one day', 'From then on'],
+        'fits': ['every day', 'until', 'once', 'suddenly', 'after that'],
+        'roles': ['Every day', 'Until one day', 'After that'],
         'emphasis': ['sage', 'orange', 'rose'],
         'motions': ['sway', 'pop', 'still'],
     },
@@ -91,14 +91,12 @@ def motions_for(spec, motion='calm'):
     return seq
 
 
-def term_in(text, term):
-    if re.search(r'[A-Za-z]', term):
-        return re.search(r'(?<![A-Za-z])' + re.escape(term) + r'(?![A-Za-z])', text, re.I) is not None
-    return term in text
+def term_in(term, text):
+    return re.search(r'\b' + re.escape(term) + r'\b', text, re.IGNORECASE) is not None
 
 
 def _score(text, spec):
-    hits = [term for term in spec['fits'] if term_in(text, term)]
+    hits = [term for term in spec['fits'] if term_in(term, text)]
     return sum(len(term) for term in hits), hits
 
 
@@ -113,10 +111,10 @@ def suggest_arc(topic, motion='calm'):
     ranked.sort(key=lambda row: (-row[0], row[1]))
     if ranked[0][0] == 0:
         best = resolve_arc('three_act')
-        because = 'The theme has no more specific skeleton, so use three acts'
+        because = 'The theme has no tighter skeleton, so use three acts'
     else:
         best = copy.deepcopy(ranked[0][2])
-        because = 'The theme contains ' + ', '.join(ranked[0][3][:3])
+        because = 'The theme contains "' + '", "'.join(ranked[0][3][:3]) + '"'
     alternate = next(spec for spec in ARCS if spec['id'] != best['id'])
     arc = {
         'id': best['id'],
@@ -135,7 +133,7 @@ def suggest_arc(topic, motion='calm'):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Suggest a narrative arc for a scroll from a theme')
+    parser = argparse.ArgumentParser(description='Suggest a narrative arc for a scroll')
     parser.add_argument('--suggest', metavar='THEME')
     parser.add_argument('--motion', choices=['calm', 'punchy'], default='calm', help='Motion amount from the chosen palette')
     parser.add_argument('--list', action='store_true')
@@ -151,11 +149,11 @@ def main():
         print(f"Arc: {arc['name']} {arc['id']} · recommended")
         print(f"Why: {arc['because']}")
         print(f"What the line means: {arc['line']}")
-        print('Three chapters: ' + ' → '.join(arc['roles']))
+        print('Chapters: ' + ' → '.join(arc['roles']))
         print('Hero colors: ' + ' → '.join(arc['emphasis']))
         print('Hero motions: ' + ' → '.join(arc['motions']))
         alt = result['alternate']
-        print(f"Could also be: {alt['name']} {alt['id']} ({alt['line']})")
+        print(f"Or switch to: {alt['name']} {alt['id']} ({alt['line']})")
         return
     if not args.list:
         parser.error('pass --suggest THEME or --list')

@@ -130,7 +130,7 @@
   installSound();
   if(reduced){
     reducedHold=true; followOn=false; follow.classList.remove('selected'); follow.textContent='◎ Free scroll';
-    setTime(TIMELINE.duration); changePlayState(true); play.textContent='▶ Play from the start';
+    setTime(TIMELINE.duration); changePlayState(true); play.textContent='▶ Play from start';
   }
   refresh(reduced ? TIMELINE.duration : 0);requestAnimationFrame(frame);
   function installSound(){

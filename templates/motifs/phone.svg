@@ -1,0 +1,17 @@
+<ellipse cx="100" cy="190" rx="54" ry="6" fill="{{light}}" stroke="none"/>
+<rect x="52" y="8" width="96" height="176" rx="14" fill="{{ink}}" stroke-width="3"/>
+<rect x="60" y="22" width="80" height="148" rx="6" fill="{{sky}}" stroke-width="1.6"/>
+<path d="M64 170Q66 124 100 118Q134 124 136 170Z" fill="{{sage}}" stroke-width="2.4"/>
+<circle cx="100" cy="66" r="14" fill="{{light}}" stroke-width="2.2"/>
+<circle cx="100" cy="88" r="22" fill="{{rose}}" stroke-width="2.6"/>
+<path d="M80 78Q100 62 120 78" fill="{{light}}" stroke-width="2.2"/>
+<circle cx="92" cy="88" r="6.5" fill="none" stroke-width="1.8"/>
+<circle cx="108" cy="88" r="6.5" fill="none" stroke-width="1.8"/>
+<path d="M98.5 88h3M92 102q8 6 16 0" fill="none" stroke-width="1.8"/>
+<circle cx="86" cy="98" r="3" fill="{{orange}}" stroke="none" opacity=".7"/>
+<circle cx="114" cy="98" r="3" fill="{{orange}}" stroke="none" opacity=".7"/>
+<rect x="114" y="28" width="20" height="28" rx="3" fill="{{paper}}" stroke-width="1.6"/>
+<circle cx="124" cy="38" r="5" fill="{{rose}}" stroke-width="1.2"/>
+<path d="M116 56q8-10 16 0" fill="{{orange}}" stroke-width="1.2"/>
+<circle cx="100" cy="160" r="8" fill="{{orange}}" stroke-width="2"/>
+<path d="M96 160h8" fill="none" stroke="{{paper}}" stroke-width="2"/>

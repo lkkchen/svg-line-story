@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Story JSON -> pure inline SVG + SMIL browser long-scroll + JS-free WeChat study output.
+"""Story JSON -> pure inline SVG + SMIL browser long-scroll.
 Standard library only. Uses waypoints with named motif pins for exact connections.
 """
 from __future__ import annotations
@@ -7,12 +7,14 @@ import argparse, bisect, html, json, math, re, sys, shutil
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from typing import Any
-from motifs import motif_markup, MOTIFS, MOTIF_ANCHORS
+from motifs import motif_markup, MOTIFS, MOTIF_ANCHORS, MOTIF_MOTION, KIT_MOTIFS, KIT_ANCHORS, kit_markup
 from gif_decor import load_decorations, validate_gif_decorations
-from palettes import chrome_css
+from palettes import chrome_css, resolve_palette
 
 ROOT=Path(__file__).resolve().parents[1]
 PAPER='#FCFAF4'
+ENTER_KINDS=('fade','rise','drop','slide-left','slide-right','pop','unfold','none')
+AMBIENT_KINDS=('twinkle','bob','breathe','sway','drift','spin','flicker')
 
 
 def esc(value): return html.escape(str(value), quote=True)
@@ -85,6 +87,18 @@ def custom_markup(name, story, at):
     ink=esc(story['palette']['ink'])
     return f'<g stroke="{ink}" stroke-linecap="round" stroke-linejoin="round">{markup}</g>'
 
+def load_story(path):
+    """Read story.json and inline customMotifs[*].svgFile (SVG fragments next to the story, no JSON escaping)."""
+    path=Path(path);story=json.loads(path.read_text(encoding='utf8'))
+    root=path.parent.resolve()
+    for name,spec in story.get('customMotifs',{}).items():
+        if isinstance(spec,dict) and spec.get('svgFile'):
+            source=(root/spec['svgFile']).resolve()
+            if root not in source.parents:raise ValueError(f'svgFile of {name} must stay inside the story folder')
+            if not source.exists():raise FileNotFoundError(f'svgFile of {name} not found: {spec["svgFile"]}')
+            spec['svg']=source.read_text(encoding='utf8').strip()
+    return story
+
 def valid_story(story):
     errors=[]; warnings=[]
     required=['title','duration','canvas','palette','chapters','grow']
@@ -92,7 +106,7 @@ def valid_story(story):
         if name not in story: errors.append(f'Missing required field: {name}')
     if errors:return errors,warnings
     w=story['canvas'].get('width');h=story['canvas'].get('height')
-    if w != 750: warnings.append('V1 recommends a width of 750. Other widths work, but the storyboard has to be redesigned.')
+    if w != 750: warnings.append('750 is the usual width. Another width works, but the storyboard has to be redesigned.')
     if not isinstance(h,(int,float)) or h<1800:errors.append('canvas.height should be >= 1800')
     if not 12<=story['duration']<=300:errors.append('duration should be between 12 and 300 seconds')
     if len(story['chapters'])<2:errors.append('At least two chapters are needed')
@@ -119,7 +133,17 @@ def valid_story(story):
             if ident in all_ids:errors.append(f'Duplicate object id: {ident}')
             if not re.fullmatch(r'[A-Za-z][\w-]*',ident,flags=re.ASCII):errors.append(f'Invalid object id: {ident}')
             all_ids.add(ident)
-            if obj.get('motif') not in MOTIFS and obj.get('motif') not in story.get('customMotifs',{}):errors.append(f'Unknown motif: {obj.get("motif")}. Use customMotifs to draw a new one.')
+            motif=obj.get('motif')
+            if motif not in MOTIFS and motif not in KIT_MOTIFS and motif not in story.get('customMotifs',{}):errors.append(f'Unknown motif: {motif}. Use customMotifs to draw a new one.')
+            if motif in ('note','tag') and not str(obj.get('text','')).strip():errors.append(f'{ident} uses motif {motif} and needs "text"')
+            if obj.get('enter') is not None and obj['enter'] not in ENTER_KINDS:
+                errors.append(f'{ident}.enter must be one of {", ".join(ENTER_KINDS)}')
+            amb=obj.get('ambient')
+            if amb is not None and (amb.get('kind') if isinstance(amb,dict) else amb) not in AMBIENT_KINDS:
+                errors.append(f'{ident}.ambient must be one of {", ".join(AMBIENT_KINDS)}')
+            rev=obj.get('reveal','near')
+            if not (isinstance(rev,(int,float)) or rev in ('touch','near')):
+                errors.append(f'{ident}.reveal must be "touch", "near" or seconds')
             if not isinstance(obj.get('scale',1),(int,float)) or not .15<=obj.get('scale',1)<=4:
                 errors.append(f'Invalid scale on {ident}')
             if any(key not in obj for key in ('x','y')):errors.append(f'Missing x/y on {ident}')
@@ -150,7 +174,7 @@ def prepare(story):
             scale=o.get('scale',1)
             custom=story.get('customMotifs',{}).get(o['motif'],{})
             if isinstance(custom,str):custom={}
-            anchor=o.get('anchorLocal',custom.get('anchorLocal',MOTIF_ANCHORS.get(o['motif'],[100,180])))
+            anchor=o.get('anchorLocal',custom.get('anchorLocal',MOTIF_ANCHORS.get(o['motif'],KIT_ANCHORS.get(o['motif'],[100,180]))))
             q['anchor']=(o['x']+float(anchor[0])*scale,o['y']+float(anchor[1])*scale)
             objects[o['id']]=q
 
@@ -190,14 +214,24 @@ def prepare(story):
                 if ident not in cue:cue[ident]=max(0,raw_cue-float(obj.get('leadSeconds',.18)))
                 connections.append({'object':ident,'chapter':ch['id'],'x':round(resolve(wp)[0],3),'y':round(resolve(wp)[1],3),
                                     'pathPointError':0.0,'lineArrival':round(raw_cue,2),'revealAt':round(cue[ident],2)})
+    by_chapter={s['id']:s for s in segments}
     for obj in objects.values():
-        if obj.get('reveal')=='touch': obj['reveal_time']=cue[obj['id']]
-        else:obj['reveal_time']=float(obj.get('reveal',0))
+        reveal=obj.get('reveal','near')
+        if reveal=='touch': obj['reveal_time']=cue[obj['id']]
+        elif reveal=='near': obj['reveal_time']=near_time(obj,by_chapter[obj['chapter']],story['duration'])
+        else:obj['reveal_time']=float(reveal)
         obj['motion_time']=cue.get(obj['id'],obj['reveal_time'])
         if not 0<=obj['reveal_time']<=story['duration']:
             raise ValueError(f'Invalid reveal time for {obj["id"]}')
     return {'objects':objects,'segments':segments,'cues':cue,'connections':connections,'warnings':warnings}
 
+
+def near_time(obj,seg,duration):
+    """Time the line tip passes closest to the object's centre in its own chapter."""
+    s=float(obj.get('scale',1));centre=(obj['x']+100*s,obj['y']+100*s)
+    best=min(range(121),key=lambda i:dist(point_on_segment(seg,i/120),centre))
+    t=seg['start']+seg['duration']*best/120-.25+float(obj.get('nearOffset',0))
+    return max(0.0,min(float(duration),t))
 
 def point_on_segment(seg,ratio):
     target=seg['length']*max(0,min(1,ratio))
@@ -238,10 +272,72 @@ def reveal_anim(t,dur=.9):
     if t<=.001:return ''
     return f'<animate attributeName="opacity" from="0" to="1" begin="{fnum(t)}s" dur="{fnum(dur)}s" fill="freeze" restart="never"/>'
 
-def fade_group(t,inner,dur=.75):
-    """Wrap markup so it fades in at absolute time t (staggered chapter/title lines)."""
+EASE_OUT='calcMode="spline" keyTimes="0;0.72;1" keySplines="0.22 0.61 0.36 1; 0.4 0 0.6 1"'
+EASE_LOOP='calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"'
+
+def fade_group(t,inner,dur=.75,rise=10):
+    """Wrap markup so it fades in and settles upward at absolute time t (staggered chapter/title lines)."""
     if t<=.001:return inner
-    return f'<g opacity="0">{reveal_anim(t,dur)}{inner}</g>'
+    lift=(f'<animateTransform attributeName="transform" type="translate" values="0 {fnum(rise)};0 -1;0 0" {EASE_OUT} '
+          f'begin="{fnum(t)}s" dur="{fnum(dur+.15)}s" fill="freeze" restart="never"/>') if rise else ''
+    return f'<g opacity="0">{reveal_anim(t,dur)}<g>{lift}{inner}</g></g>'
+
+def story_motion(story):
+    if story.get('motionStyle') in ('calm','punchy'):return story['motionStyle']
+    try:return resolve_palette(story['paletteName']).get('motion','calm') if story.get('paletteName') else 'calm'
+    except (KeyError,ValueError):return 'calm'
+
+def default_enter(obj):
+    if obj.get('enter'):return obj['enter']
+    motif=obj['motif']
+    if obj.get('z','front')=='back':return 'fade'
+    if motif in ('note','tag'):return 'slide-left'
+    if motif in ('sparkles','steam','shadow'):return 'fade'
+    if motif in ('tufts',):return 'unfold'
+    if MOTIF_MOTION.get(motif) in ('draw','pop'):return 'fade'
+    return 'rise'
+
+def phase_of(ident):
+    return (sum(ord(ch)*(i+1) for i,ch in enumerate(ident))%17)/10
+
+def about(point,inner,anim):
+    x,y=point
+    return (f'<g transform="translate({fnum(x)} {fnum(y)})"><g>{anim}'
+            f'<g transform="translate({fnum(-x)} {fnum(-y)})">{inner}</g></g></g>')
+
+def enter_wrap(kind,t,inner,pivot,motion):
+    if t<=.001 or kind in ('fade','none'):return inner
+    dur=.55 if motion=='punchy' else .85
+    base=f'begin="{fnum(t)}s" dur="{fnum(dur)}s" fill="freeze" restart="never" {EASE_OUT}'
+    shifts={'rise':('0 18','0 -2'),'drop':('0 -24','0 2'),'slide-left':('-30 0','2 0'),'slide-right':('30 0','-2 0')}
+    if kind in shifts:
+        a,b=shifts[kind]
+        return f'<g><animateTransform attributeName="transform" type="translate" values="{a};{b};0 0" {base}/>{inner}</g>'
+    values='0.55;1.07;1' if kind=='pop' else '1 0.08;1 1.05;1 1'
+    return about(pivot,inner,f'<animateTransform attributeName="transform" type="scale" values="{values}" {base}/>')
+
+def ambient_wrap(spec,t,inner,obj):
+    if not spec:return inner
+    spec=spec if isinstance(spec,dict) else {'kind':spec}
+    kind=spec['kind'];amp=float(spec.get('amp',1))
+    period={'twinkle':2.6,'bob':3.4,'breathe':3.2,'sway':4.2,'drift':9,'spin':14,'flicker':1.7}[kind]
+    period=float(spec.get('period',period))
+    begin=f'begin="{fnum(t+.9+phase_of(obj["id"]))}s" dur="{fnum(period)}s" repeatCount="indefinite"'
+    s=float(obj.get('scale',1));centre=(obj['x']+100*s,obj['y']+100*s)
+    if kind in ('twinkle','flicker'):
+        values='1;0.35;1' if kind=='twinkle' else '1;0.72;0.95;0.8;1'
+        times='' if kind=='twinkle' else ' keyTimes="0;0.2;0.45;0.7;1"'
+        mode=EASE_LOOP if kind=='twinkle' else ''
+        return f'<g><animate attributeName="opacity" values="{values}"{times} {mode} {begin}/>{inner}</g>'
+    if kind in ('bob','drift'):
+        d=(f'0 {fnum(-6*amp)}' if kind=='bob' else f'{fnum(12*amp)} 0')
+        return f'<g><animateTransform attributeName="transform" type="translate" values="0 0;{d};0 0" {EASE_LOOP} {begin}/>{inner}</g>'
+    if kind=='breathe':
+        return about(obj['anchor'],inner,f'<animateTransform attributeName="transform" type="scale" values="1;{fnum(1+.035*amp)};1" {EASE_LOOP} {begin}/>')
+    if kind=='sway':
+        a=fnum(2.5*amp)
+        return about(obj['anchor'],inner,f'<animateTransform attributeName="transform" type="rotate" values="-{a};{a};-{a}" {EASE_LOOP} {begin}/>')
+    return about(centre,inner,f'<animateTransform attributeName="transform" type="rotate" from="0" to="360" {begin}/>')
 
 def typetext(x,y,words,size=32,color='#375763',extra=''):
     return f'<text x="{fnum(x)}" y="{fnum(y)}" font-size="{size}" fill="{esc(color)}" {extra}>{esc(words)}</text>'
@@ -249,24 +345,33 @@ def typetext(x,y,words,size=32,color='#375763',extra=''):
 def palette_color(story,value):
     return story['palette'].get(value,value)
 
-def decor_bg(story):
+def auto_background(story,prepared):
+    """One soft block per chapter on the side the line leaves free, plus two flourishes."""
+    W=float(story['canvas']['width']);shapes=[];marks=[]
+    shapes.append({'cx':W-124,'cy':300,'rx':255,'ry':275,'fill':'sky','opacity':.41})
+    for i,seg in enumerate(prepared['segments']):
+        ys=[p[1] for p in seg['points']];xs=[p[0] for p in seg['points']]
+        top,bottom=min(ys),max(ys);mid=(top+bottom)/2
+        side=70 if sum(xs)/len(xs)>W/2 else W-70
+        other=W-side
+        shapes.append({'cx':side,'cy':mid,'rx':215,'ry':max(220,min(340,(bottom-top)*.3)),
+                       'fill':('light','sky')[i%2],'opacity':.42})
+        shapes.append({'cx':other,'cy':top+(bottom-top)*.82,'rx':130,'ry':150,'fill':('sky','light')[i%2],'opacity':.3})
+        marks.append((side-20 if side<W/2 else side-40,mid-260))
+        marks.append((other-30 if other>W/2 else other-10,top+(bottom-top)*.35))
+    return shapes,marks
+
+def decor_bg(story,prepared=None):
     W=story['canvas']['width'];H=story['canvas']['height'];p=story['palette']
     paper=f'''<rect width="{W}" height="{H}" fill="{esc(story['canvas'].get('background',PAPER))}"/>'''
-    if 'backgroundShapes' in story or 'backgroundFlourishes' in story:
-        shapes=''.join(f'''<ellipse cx="{fnum(s['cx'])}" cy="{fnum(s['cy'])}" rx="{fnum(s['rx'])}" ry="{fnum(s['ry'])}" fill="{esc(palette_color(story,s.get('fill','sky')))}" opacity="{fnum(s.get('opacity',.35))}"/>'''
-                       for s in story.get('backgroundShapes',[]))
-        marks=''.join(f'<path d="M{fnum(x)} {fnum(y)}q24 -22 46 0m-33 21q22 -18 41 1"/>' for x,y in story.get('backgroundFlourishes',[]))
-        return f'''{paper}{shapes}<g stroke="{esc(p['sage'])}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".57">{marks}</g>'''
-    # Treat background with restraint: V1 clean flat fills and line-based flourishes, no stock textures.
-    return f'''{paper}
-       <ellipse cx="626" cy="308" rx="255" ry="275" fill="{esc(p['sky'])}" opacity=".41"/>
-       <ellipse cx="65" cy="1790" rx="185" ry="240" fill="{esc(p['light'])}" opacity=".44"/>
-       <ellipse cx="618" cy="2820" rx="225" ry="290" fill="{esc(p['sky'])}" opacity=".30"/>
-       <g stroke="{esc(p['sage'])}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".57">
-          <path d="M70 653q25 -26 47 0m-32 22q24 -21 41 1"/>
-          <path d="M607 1710q23 -22 45 0m-34 20q21 -16 40 1"/>
-          <path d="M70 3160q29 -19 52 0"/>
-       </g>'''
+    if 'backgroundShapes' in story or 'backgroundFlourishes' in story or prepared is None:
+        shapes,marks=story.get('backgroundShapes',[]),story.get('backgroundFlourishes',[])
+    else:
+        shapes,marks=auto_background(story,prepared)
+    blocks=''.join(f'''<ellipse cx="{fnum(s['cx'])}" cy="{fnum(s['cy'])}" rx="{fnum(s['rx'])}" ry="{fnum(s['ry'])}" fill="{esc(palette_color(story,s.get('fill','sky')))}" opacity="{fnum(s.get('opacity',.35))}"/>'''
+                   for s in shapes)
+    lines=''.join(f'<path d="M{fnum(x)} {fnum(y)}q24 -22 46 0m-33 21q22 -18 41 1"/>' for x,y in marks)
+    return f'''{paper}{blocks}<g stroke="{esc(p['sage'])}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".57">{lines}</g>'''
 
 def motif_palette(story):
     pal=dict(story['palette'])
@@ -274,18 +379,33 @@ def motif_palette(story):
     return pal
 
 def svg_objects(story,prepared,z):
-    pieces=[];colors=motif_palette(story)
+    pieces=[];colors=motif_palette(story);motion=story_motion(story)
     for obj in prepared['objects'].values():
         if obj.get('z','front')!=z:continue
         ident=obj['id'];a=obj['reveal_time'];style=('opacity="0"' if a>.001 else 'opacity="1"')
-        art=(motif_markup(obj['motif'],colors,obj['motion_time'])
-             if obj['motif'] in MOTIFS else custom_markup(obj['motif'],story,obj['motion_time']))
+        if obj['motif'] in MOTIFS:art=motif_markup(obj['motif'],colors,obj['motion_time'])
+        elif obj['motif'] in KIT_MOTIFS:art=kit_markup(obj['motif'],obj,colors,obj['motion_time'])
+        else:art=custom_markup(obj['motif'],story,obj['motion_time'])
         scale=obj.get('scale',1)
+        placed=f'<g transform="translate({fnum(obj["x"])} {fnum(obj["y"])}) scale({fnum(scale)})">{art}</g>'
+        placed=ambient_wrap(obj.get('ambient'),a,placed,obj)
+        placed=enter_wrap(default_enter(obj),a,placed,obj['anchor'],motion)
         pieces.append(f'''<g id="obj-{esc(ident)}" {style}>
            {reveal_anim(a, obj.get('fadeDuration',.7))}
-           <g transform="translate({fnum(obj['x'])} {fnum(obj['y'])}) scale({fnum(scale)})">{art}</g>
+           {placed}
          </g>''')
     return '\n'.join(pieces)
+
+def svg_touch_ripples(story,prepared):
+    if story.get('touchRipple') is False:return ''
+    orange=esc(story['palette']['orange']);out=[];done=set()
+    for c in prepared['connections']:
+        if c['object'] in done or c['lineArrival']<=.05:continue
+        done.add(c['object']);t=fnum(c['lineArrival'])
+        out.append(f'''<circle cx="{fnum(c['x'])}" cy="{fnum(c['y'])}" r="5" fill="none" stroke="{orange}" stroke-width="2.2" opacity="0">
+           <animate attributeName="r" values="5;30" begin="{t}s" dur="0.9s" fill="freeze" restart="never" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.7 0.3 1"/>
+           <animate attributeName="opacity" values="0.75;0" begin="{t}s" dur="0.9s" fill="freeze" restart="never"/></circle>''')
+    return f'<g id="touch-ripples" pointer-events="none">{"".join(out)}</g>'
 
 def svg_routes(story, prepared):
     palette=story['palette'];ink=esc(palette['ink']);paper=esc(story['canvas'].get('background',PAPER));orange=esc(palette['orange'])
@@ -299,16 +419,19 @@ def svg_routes(story, prepared):
              <path d="{d}" stroke="{ink}" stroke-width="4.5"/>
            </g>
            <g opacity="0"><set attributeName="opacity" to="1" begin="{start}s"/>
-             <circle r="6" fill="{orange}" stroke="{paper}" stroke-width="2.5">
-               <animateMotion path="{d}" begin="{start}s" dur="{dur}s" fill="freeze" restart="never"/>
-             </circle><set attributeName="opacity" to="0" begin="{fnum(s['start']+s['duration'])}s"/>
+             <g><animateMotion path="{d}" begin="{start}s" dur="{dur}s" fill="freeze" restart="never"/>
+               <circle r="7" fill="none" stroke="{orange}" stroke-width="1.6" opacity=".5">
+                 <animate attributeName="r" values="7;15;7" dur="1.6s" begin="{start}s" repeatCount="indefinite"/>
+                 <animate attributeName="opacity" values=".5;0;.5" dur="1.6s" begin="{start}s" repeatCount="indefinite"/></circle>
+               <circle r="6" fill="{orange}" stroke="{paper}" stroke-width="2.5"/></g>
+             <set attributeName="opacity" to="0" begin="{fnum(s['start']+s['duration'])}s"/>
            </g>''')
     return '\n'.join(o)
 
 def svg_typography(story):
     p=story['palette'];ink=esc(p['ink']);sage=esc(p['sage'])
     s=[]
-    prologue=story.get('prologue','A line grows slowly and leads us into the next chapter.')
+    prologue=story.get('prologue','One line grows, and carries us into the next chapter.')
     prologue=prologue if isinstance(prologue,list) else [prologue]
     # Opening title card: masthead → title → subtitle → prologue lines, one by one.
     open_bits=[
@@ -391,7 +514,7 @@ def svg_typography(story):
        {reveal_anim(story['duration']-2.1,1.5)}
        <path d="M205 {fnum(H-275)}h340" stroke="{sage}" stroke-dasharray="5 10" stroke-width="2"/>
        <circle cx="375" cy="{fnum(H-275)}" r="7" fill="{esc(p['orange'])}"/>
-       {typetext(375,H-134,story.get('epilogue','May every stretch of the road find something in bloom.'),32,p['ink'],'text-anchor="middle" font-weight="600"')}
+       {typetext(375,H-134,story.get('epilogue','May every stretch of the line find something in bloom.'),32,p['ink'],'text-anchor="middle" font-weight="600"')}
        {typetext(375,H-78,signature,17,p['sage'],'text-anchor="middle" letter-spacing="4" font-family="Georgia,serif"')}
     </g>''')
     return '\n'.join(s)
@@ -410,13 +533,15 @@ def svg_debug(prepared):
     return ''.join(out)
 
 def svg_gif_accents(decorations, z, gif_mode='inline'):
-    """SMIL gates visibility; for browser the source is added at the cue by JS.
+    """SMIL gates visibility; for the browser page the source is added at the cue by JS.
 
     gif_mode:
-      inline      - data:image/gif;base64 in <image> (standalone / story.svg)
+      inline      - data:image/gif;base64 in <image> (story.svg)
       placeholder - <image> with no href (browser: JS injects at cue)
       off         - omit decorations
     """
+    if gif_mode not in ('inline', 'placeholder', 'off'):
+        raise ValueError(f'gif_mode must be inline, placeholder, or off, not {gif_mode}')
     if gif_mode == 'off':
         return ''
     out = []
@@ -441,11 +566,12 @@ def svg_gif_accents(decorations, z, gif_mode='inline'):
 def story_svg(story,prepared,with_debug=True,decorations=(),gif_mode='inline'):
     W=story['canvas']['width'];H=story['canvas']['height']
     return f'''<svg id="story-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" style="width:100%;height:auto;display:block;overflow:visible;pointer-events:none" role="img" aria-label="{esc(story['title'])}">
-      {decor_bg(story)}
+      {decor_bg(story,prepared)}
       {svg_objects(story,prepared,'back')}
       {svg_gif_accents(decorations,'back',gif_mode)}
       {svg_routes(story,prepared)}
       {svg_objects(story,prepared,'front')}
+      {svg_touch_ripples(story,prepared)}
       {svg_gif_accents(decorations,'front',gif_mode)}
       {svg_typography(story)}
       {svg_debug(prepared) if with_debug else ''}
@@ -494,8 +620,11 @@ def resolve_sound(story, prepared):
     return {'cues':cues,'bed':resolved_bed}
 
 # HTML and controls are separate small templates so designers can change the frame without the core compiler.
-def render_html(story, prepared, schedule, decorations=()):
-    art=story_svg(story,prepared,with_debug=True,decorations=decorations,gif_mode='placeholder')
+def render_html(story, prepared, schedule, mode='browser', decorations=()):
+    if mode != 'browser':
+        raise ValueError('render_html only builds the browser page')
+    gif_mode = 'placeholder'
+    art=story_svg(story,prepared,with_debug=True,decorations=decorations,gif_mode=gif_mode)
     grow=grow_svg(story,schedule);base=base_svg(story)
     css=(ROOT/'templates/browser.css').read_text(encoding='utf8')+chrome_css(story['palette'], story['canvas'].get('background',PAPER))
     js=(ROOT/'templates/controls.js').read_text(encoding='utf8')
@@ -509,7 +638,7 @@ def render_html(story, prepared, schedule, decorations=()):
     js=js.replace('/*__SOUND_CONFIG__*/', 'const SOUND='+('null' if sound is None else json.dumps(sound,separators=(',',':')))+';')
     sound_btn='<button id="btn-sound" type="button" aria-pressed="false">♪ Sound</button>' if sound else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-         <meta name="description" content="{esc(story['theme'])} · an SVG + SMIL hand-drawn scroll, with optional transparent GIF accents"><title>{esc(story['title'])} · SVG Line Story</title>
+         <meta name="description" content="{esc(story['theme'])} · SVG + SMIL line story, with optional transparent GIF accents"><title>{esc(story['title'])} · SVG Line Story</title>
          <style>{css}</style></head><body>
          <header class="topbar"><div class="top-inner"><span class="brand-mark">〰</span><span class="brand-name">LINE / STORY</span><span class="brand-sub">SVG · SMIL{' · GIF ACCENTS' if decorations else ''}</span><span class="edition">EDITION 001</span></div></header>
          <div class="kicker"><span class="kicker-line"></span><span>A STORY DRAWN IN A SINGLE THREAD</span></div>
@@ -519,14 +648,14 @@ def render_html(story, prepared, schedule, decorations=()):
              <section class="base-layer">{base}</section>
          </div></main>
          <div class="footer-note"><span>ONE THREAD · {len(story['chapters'])} CHAPTERS · {int(story['duration'])} SECONDS</span><span>VECTOR STORY{' + GIF DETAILS' if decorations else ''}</span></div>
-         <div class="dock-slot"><div class="dock" role="group" aria-label="Scroll playback controls"><div class="dock-title"><span><i class="dot"></i> STORY TIMELINE</span><span class="dock-tools">{sound_btn}<span id="clock">00:00 / {int(story['duration'])//60:02d}:{int(story['duration'])%60:02d}</span></span></div>
+         <div class="dock-slot"><div class="dock" role="group" aria-label="Scroll playback"><div class="dock-title"><span><i class="dot"></i> STORY TIMELINE</span><span class="dock-tools">{sound_btn}<span id="clock">00:00 / {int(story['duration'])//60:02d}:{int(story['duration'])%60:02d}</span></span></div>
            <input type="range" id="seek" min="0" max="{story['duration']}" step="0.05" value="0" aria-label="Seek the story timeline">
            <div class="buttons"><button id="btn-play" type="button">Ⅱ Pause</button><button id="btn-restart" type="button">↺ Replay</button><button id="btn-follow" class="selected" type="button">◉ Follow</button><button id="btn-debug" type="button">⊹ Anchors</button></div>
-         </div><button type="button" class="dock-peek" id="dock-peek" tabindex="-1" aria-hidden="true" aria-label="Show the scroll controls"><span class="dock-peek-bar"></span></button></div><script>{js}</script></body></html>'''
+         </div><button type="button" class="dock-peek" id="dock-peek" tabindex="-1" aria-hidden="true" aria-label="Show scroll controls"><span class="dock-peek-bar"></span></button></div><script>{js}</script></body></html>'''
 
 
 def build(source:Path,out:Path):
-    story=json.loads(source.read_text(encoding='utf8'))
+    story=load_story(source)
     prepared=prepare(story);schedule=grow_schedule(story,prepared)
     decorations=load_decorations(story,prepared,source.parent)
     out.mkdir(parents=True,exist_ok=True)
@@ -549,24 +678,24 @@ def build(source:Path,out:Path):
                         for d in decorations]}
     (out/'cues.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
     lines=[f'# {story["title"]} · Storyboard','',
-           f'**Theme**: {story["theme"]}  **Duration**: {story["duration"]} seconds  **Palette**: {story.get("paletteName","custom")}  **Arc**: {story.get("arc","three_act")}',
+           f'**Theme**: {story["theme"]}  **Duration**: {story["duration"]} s  **Palette**: {story.get("paletteName","custom")}  **Arc**: {story.get("arc","three_act")}',
            '', '| Chapter | Time | Scene | Objects the line must hit |','|---|---|---|---|']
     for ch in story['chapters']:
         hits=', '.join(str(x['hit']) for x in ch['route'] if isinstance(x,dict))
         role=ch.get('role', '')
         lines.append(f'| {ch.get("number", "")} | {fnum(ch["start"])}–{fnum(ch["start"]+ch["duration"])}s | {role} {ch["title"]} · {" / ".join(ch.get("headline", []))} | {hits} |')
-    lines+=['','## Path cues','', '| Object | Arrival | Reveal | Position |','|---|---:|---:|---|']
+    lines+=['','## Path cues','', '| Object | Line arrives | Enters | Point |','|---|---:|---:|---|']
     for c in prepared['connections']:
         lines.append(f'| {c["object"]} | {c["lineArrival"]:.2f}s | {c["revealAt"]:.2f}s | ({c["x"]:.1f}, {c["y"]:.1f}) |')
     if decorations:
-        lines+=['','## Small GIF accents (they do not replace the SVG)','',
+        lines+=['','## GIF accents (they do not replace the SVG)','',
                 '| GIF | Area | Starts | Ends | Playback |','|---|---|---:|---:|---|']
         for d in decorations:
             lines.append(f'| {d["id"]} | {d["src"]} | {d["begin"]:.2f}s | {d["end"]:.2f}s | {d["playback"]} |')
-    lines+=['','## Review notes','', '- Positions are 750px design units, not CSS pixels.',
-            '- The path, the heroes, and the important motion stay inline SVG. Small transparent GIFs are local decoration only.',
-            '- The browser page mounts each GIF at its cue. After a pause or a seek it starts again from the first frame. Frame-accurate GIF seeking is not supported.',
-            '- story.svg embeds GIFs up front. SMIL only controls visibility, so a GIF may not begin on its first frame when it appears.']
+    lines+=['','## Notes','', '- Positions are 750px design coordinates, not CSS pixels.',
+            '- The path, the hero, and the important motion stay inline SVG. A small transparent GIF is only a local accent.',
+            '- The browser page mounts each GIF at its cue. Pause and seek only restart it. There is no frame-accurate GIF seek.',
+            '- story.svg loads the GIF immediately. SMIL only controls visibility, so the GIF may not start on frame one.']
     (out/'STORYBOARD.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
     print(f'Generated: {out.resolve()}')
     print('Paths:',result['pathLengths']);print('Cues:',result['cues'])

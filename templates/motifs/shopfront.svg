@@ -1,0 +1,15 @@
+<ellipse cx="100" cy="186" rx="88" ry="7" fill="{{light}}" stroke="none"/>
+<path d="M30 70H170V182H30Z" fill="{{paper}}" stroke-width="3"/>
+<path d="M22 72L40 40H160L178 72Z" fill="{{ink}}" stroke-width="3"/>
+<rect x="60" y="48" width="80" height="18" rx="3" fill="{{light}}" stroke-width="1.8"/>
+<text x="100" y="62" text-anchor="middle" font-size="12" font-family="'Songti SC','STSong',serif" fill="{{ink}}" stroke="none">Soy milk</text>
+<path d="M26 82H174L166 104H34Z" fill="{{orange}}" stroke-width="2.6"/>
+<path d="M56 82l-3 22M84 82l-1 22M116 82l1 22M144 82l3 22" fill="none" stroke="{{paper}}" stroke-width="5"/>
+<path d="M34 104q8 9 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t12 0" fill="none" stroke-width="2"/>
+<path d="M86 182V128H114V182Z" fill="{{sage}}" stroke-width="2.6"/>
+<circle cx="108" cy="156" r="2.4" fill="{{orange}}" stroke="none"/>
+<rect x="42" y="126" width="32" height="28" fill="{{sky}}" stroke-width="2.4"/>
+<rect x="126" y="126" width="32" height="28" fill="{{sky}}" stroke-width="2.4"/>
+<path d="M58 126v28M42 140h32M142 126v28M126 140h32" fill="none" stroke-width="1.5"/>
+<path d="M40 160H76V170H40ZM124 160H160V170H124Z" fill="{{rose}}" stroke-width="2"/>
+<path d="M48 160q-2-10 4-12M58 160q2-12 8-12M134 160q-2-10 4-12M146 160q2-12 8-12" fill="none" stroke="{{sage}}" stroke-width="2"/>

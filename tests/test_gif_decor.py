@@ -81,6 +81,20 @@ class GifDecorationTests(unittest.TestCase):
         self.assertIn('const GIF_ACCENTS=',html)
         self.assertNotIn('<script src=',html)
 
+    def test_browser_placeholder_and_vector_off_mode(self):
+        schedule=grow_schedule(self.story,self.prepared)
+        page=render_html(self.story,self.prepared,schedule,decorations=self.decors)
+        self.assertNotIn('<foreignObject',page)
+        self.assertIn('id="gif-image-sprout-sparkles"',page)
+        self.assertIn('max-width:none !important',page)
+        self.assertIn('<script',page)
+        bare=story_svg(self.story,self.prepared,decorations=self.decors,gif_mode='off')
+        self.assertNotIn('<image',bare)
+        self.assertNotIn('<foreignObject',bare)
+        self.assertIn('stroke-dashoffset',bare)
+        with self.assertRaises(ValueError):
+            story_svg(self.story,self.prepared,decorations=self.decors,gif_mode='mask')
+
     def test_svg_mainline_preserved(self):
         art=story_svg(self.story,self.prepared,decorations=self.decors)
         self.assertIn('stroke-dashoffset',art)

@@ -1,26 +1,26 @@
-# One line of code lights the world · Storyboard
+# One line of code · Storyboard
 
-**Theme**: Programmer's Day, 1024: from the origin of computing to the age of AI, how one line of code lights the world  **Duration**: 146.2 seconds  **Palette**: custom  **Arc**: three_act
+**Theme**: 1024 Programmer's Day: from the origin of computing to the age of AI, how one line of code lights a world  **Duration**: 146.2 s  **Palette**: custom  **Arc**: three_act
 
 | Chapter | Time | Scene | Objects the line must hit |
 |---|---|---|---|
-| 00 | 5–12.4s |  Prologue · It all starts with one line / Hello, World! | laptop |
-| 01 | 12.4–22s |  Computing · At first, we / taught machines to compute | gears, card, manuscript |
-| 02 | 22–32.6s |  The chip · From one room, / to one chip | cabinet, logbook, chip |
-| 03 | 32.6–44s |  Conversation · At last we learn / Talking with machines | binary, code, gui, desktop, sheet |
-| 04 | 44–54.6s |  Connection · Later, we / connected the world | term-a, term-b, network, phone |
-| 05 | 54.6–64.8s |  Daily life · Code quietly enters / everyone's life | lamps, train, tablet |
-| 06 | 64.8–77.3s |  A pocket · The world, packed into / everyone's pocket | appphone, cloud, qr, videocall, mapnav |
-| 07 | 77.3–86.9s |  A sudden stop · One spacecraft, / Contact lost | probe, units, silence |
-| 08 | 86.9–96.9s |  Cloud and computing power · Computing power moves to the cloud, / Intelligence accelerates | rack, gpu, scalecloud |
-| 09 | 96.9–107.3s |  Intelligence · Now, together with / intelligence, we create | neural, ai-bubble |
-| 10 | 107.3–119.8s |  A decade · This decade, intelligence / Acceleration begins | goboard, llm, aicoder, genart |
-| 11 | 119.8–131.8s |  Stars · And the code is flying toward / somewhere farther | quantum, rocket, humanoid, evcar, station |
-| 12 | 131.8–138.6s |  Next line · The world is still waiting / the next line of code | window, digits |
+| 00 | 5–12.4s |  Prologue · All from one line / Hello, World! | laptop |
+| 01 | 12.4–22s |  Computing · At first, / We compute | gears, card, manuscript |
+| 02 | 22–32.6s |  Chip · From one room, / to one chip | cabinet, logbook, chip |
+| 03 | 32.6–44s |  Talking · We finally learned / talk with machines | binary, code, gui, desktop, sheet |
+| 04 | 44–54.6s |  Connection · Later, we / The web | term-a, term-b, network, phone |
+| 05 | 54.6–64.8s |  Life · Code walks in / everyone's life | lamps, train, tablet |
+| 06 | 64.8–77.3s |  Pocket · Into a pocket / everyone's pocket | appphone, cloud, qr, videocall, mapnav |
+| 07 | 77.3–86.9s |  Sudden stop · A ship, / lost contact | probe, units, silence |
+| 08 | 86.9–96.9s |  Cloud and compute · Cloud now / It speeds | rack, gpu, scalecloud |
+| 09 | 96.9–107.3s |  Intelligence · Now, we and / We make, too | neural, ai-bubble |
+| 10 | 107.3–119.8s |  Ten years · Ten years, / Faster now | goboard, llm, aicoder, genart |
+| 11 | 119.8–131.8s |  Stars · Code flies on / somewhere farther | quantum, rocket, humanoid, evcar, station |
+| 12 | 131.8–138.6s |  the next line · Still waiting / the next line of code | window, digits |
 
 ## Path cues
 
-| Object | Arrival | Reveal | Position |
+| Object | Line arrives | Enters | Point |
 |---|---:|---:|---|
 | laptop | 5.00s | 4.82s | (480.8, 987.9) |
 | gears | 14.52s | 14.22s | (225.0, 2022.5) |
@@ -66,9 +66,9 @@
 | window | 133.33s | 132.93s | (565.0, 16854.8) |
 | digits | 138.60s | 138.60s | (166.2, 17602.5) |
 
-## Review notes
+## Notes
 
-- Positions are 750px design units, not CSS pixels.
-- The path, the heroes, and the important motion stay inline SVG. Small transparent GIFs are local decoration only.
-- The browser page mounts each GIF at its cue. After a pause or a seek it starts again from the first frame. Frame-accurate GIF seeking is not supported.
-- story.svg embeds GIFs up front. SMIL only controls visibility, so a GIF may not begin on its first frame when it appears.
+- Positions are 750px design coordinates, not CSS pixels.
+- The path, the hero, and the important motion stay inline SVG. A small transparent GIF is only a local accent.
+- The browser page mounts each GIF at its cue. Pause and seek only restart it. There is no frame-accurate GIF seek.
+- story.svg loads the GIF immediately. SMIL only controls visibility, so the GIF may not start on frame one.

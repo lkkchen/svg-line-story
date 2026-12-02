@@ -234,3 +234,122 @@ def motif_markup(name, palette, begin=0.0):
         raise ValueError(f'Unknown motif: {name}. Add a vector motif or use a supported one.')
     # SVG inks share one common outline grammar; individual fills do the storytelling.
     return f'<g stroke="{ink}" stroke-linecap="round" stroke-linejoin="round">{base}</g>'
+
+
+# Parametric kit: annotations and small decoration groups that every scene needs.
+# One JSON line per object, e.g. {"motif":"note","text":"1946 · ENIAC","arrow":"left"}.
+KIT_MOTIFS = ('note', 'tag', 'tufts', 'sparkles', 'confetti', 'steam', 'shadow', 'speedlines')
+KIT_ANCHORS = {'note': (10, 40), 'tag': (12, 20), 'tufts': (100, 180), 'sparkles': (100, 100),
+               'confetti': (100, 100), 'steam': (100, 180), 'shadow': (100, 182), 'speedlines': (100, 100)}
+MONO = 'Menlo, Consolas, monospace'
+SERIF = "'Noto Serif CJK SC','Songti SC','STSong',serif"
+
+
+def _text_width(text, size):
+    return sum(size if ord(ch) > 0x2E80 else size * .6 for ch in str(text))
+
+
+def _rand(seed):
+    """Small deterministic sequence so the same id always scatters the same way."""
+    state = sum(ord(ch) * (i + 7) for i, ch in enumerate(seed)) or 1
+    while True:
+        state = (state * 1103515245 + 12345) % 2147483648
+        yield state / 2147483648
+
+
+def _f(n):
+    return f'{n:.1f}'.rstrip('0').rstrip('.')
+
+
+def kit_markup(name, obj, palette, begin=0.0):
+    p = {k: escape(v) for k, v in palette.items()}
+    role = lambda key, default: p.get(obj.get(key, default), escape(str(obj.get(key, default))))
+    color = role('color', {'note': 'sage', 'tag': 'light', 'tufts': 'sage', 'sparkles': 'orange',
+                           'steam': 'sage', 'shadow': 'light', 'speedlines': 'sage'}.get(name, 'orange'))
+    rnd = _rand(obj.get('id', name))
+    count = max(1, min(int(obj.get('count', {'tufts': 3, 'sparkles': 4, 'confetti': 7, 'steam': 3, 'speedlines': 3}.get(name, 1))), 9))
+    b = float(begin)
+    if name == 'note':
+        text = escape(str(obj['text']))
+        size = float(obj.get('size', 18))
+        family = MONO if obj.get('mono', True) else SERIF
+        width = _text_width(obj['text'], size) + len(str(obj['text'])) * 1.5
+        arrow = obj.get('arrow', 'none')
+        tx = 46 if arrow == 'left' else 4
+        bits = []
+        if arrow == 'left':
+            bits.append(f'<path d="M40 34q-18 4-30 20M10 54l1-10M10 54l9-4" fill="none" stroke="{color}" stroke-width="1.5"/>')
+        elif arrow == 'right':
+            e = tx + width + 8
+            bits.append(f'<path d="M{_f(e)} 34q18 4 30 20M{_f(e+30)} 54l-1-10M{_f(e+30)} 54l-9-4" fill="none" stroke="{color}" stroke-width="1.5"/>')
+        elif arrow == 'down':
+            bits.append(f'<path d="M16 54q-6 20 6 36M22 90l-9-4M22 90l1-10" fill="none" stroke="{color}" stroke-width="1.5"/>')
+        elif arrow == 'up':
+            bits.append(f'<path d="M16 16q-6-20 6-34M22-18l-9 4M22-18l1 10" fill="none" stroke="{color}" stroke-width="1.5"/>')
+        else:
+            bits.append(f'<circle cx="{_f(tx-8) if tx > 8 else -6}" cy="34" r="3" fill="{p["orange"]}" stroke="none"/>')
+        underline = f'<path d="M{_f(tx)} 50h{_f(width)}" fill="none" stroke="{color}" stroke-width="1.3" stroke-dasharray="3 5"/>'
+        body = (f'<text x="{_f(tx)}" y="40" font-size="{_f(size)}" font-family="{family}" fill="{color}" '
+                f'stroke="none" letter-spacing="1.5">{text}</text>')
+        return f'<g stroke-linecap="round">{"".join(bits)}{underline}{body}</g>'
+    if name == 'tag':
+        text = escape(str(obj['text']))
+        size = float(obj.get('size', 17))
+        width = _text_width(obj['text'], size) + 44
+        tilt = float(obj.get('tilt', -4))
+        return (f'<g transform="rotate({_f(tilt)} 0 20)" stroke="{p["ink"]}" stroke-linecap="round" stroke-linejoin="round">'
+                f'<path d="M12 20Q-8 6-20-14" fill="none" stroke-width="1.6"/>'
+                f'<path d="M0 6L14 0H{_f(width)}V40H14L0 34Z" fill="{color}" stroke-width="2.2"/>'
+                f'<circle cx="12" cy="20" r="4" fill="{p["paper"]}" stroke-width="1.6"/>'
+                f'<text x="28" y="27" font-size="{_f(size)}" font-family="{SERIF}" fill="{p["ink"]}" stroke="none">{text}</text></g>')
+    if name == 'tufts':
+        out = []
+        for i in range(count):
+            x = 20 + (160 * (i + .5) / count) + (next(rnd) - .5) * 18
+            h = 16 + next(rnd) * 14
+            out.append(f'<path d="M{_f(x-8)} 180q2-{_f(h*.7)} -6-{_f(h)}M{_f(x)} 180q1-{_f(h)} 4-{_f(h*1.25)}M{_f(x+8)} 180q4-{_f(h*.6)} 12-{_f(h*.8)}" fill="none" stroke="{color}" stroke-width="2"/>')
+        out.append(f'<circle cx="{_f(30 + next(rnd)*140)}" cy="174" r="3.2" fill="{p["orange"]}" stroke="none"/>')
+        return f'<g stroke-linecap="round">{"".join(out)}</g>'
+    if name == 'sparkles':
+        out = []
+        for i in range(count):
+            x, y = 20 + next(rnd) * 160, 20 + next(rnd) * 160
+            r = 7 + next(rnd) * 7
+            k = r * .28
+            star = (f'<path d="M{_f(x)} {_f(y-r)}L{_f(x+k)} {_f(y-k)} {_f(x+r)} {_f(y)} {_f(x+k)} {_f(y+k)} {_f(x)} {_f(y+r)} '
+                    f'{_f(x-k)} {_f(y+k)} {_f(x-r)} {_f(y)} {_f(x-k)} {_f(y-k)}Z" fill="{color if i % 2 == 0 else p["light"]}" '
+                    f'stroke="{p["ink"]}" stroke-width="1.3">'
+                    f'<animate attributeName="opacity" values="1;.25;1" dur="{_f(2.2 + i*.35)}s" begin="{b + .6 + i*.3:.2f}s" repeatCount="indefinite"/></path>')
+            out.append(star)
+            out.append(f'<circle cx="{_f(20 + next(rnd)*160)}" cy="{_f(20 + next(rnd)*160)}" r="2.4" fill="{color}" stroke="none"/>')
+        return f'<g stroke-linejoin="round">{"".join(out)}</g>'
+    if name == 'confetti':
+        fills = [p['rose'], p['orange'], p['sage'], p['sky'], p['light']]
+        out = []
+        for i in range(count):
+            x, y = 15 + next(rnd) * 170, 15 + next(rnd) * 170
+            angle = next(rnd) * 180
+            fill = fills[i % len(fills)]
+            shape = (f'<rect x="-7" y="-4" width="14" height="8" rx="1.5"/>' if i % 3 == 0 else
+                     f'<path d="M-7 5L0-7 7 5Z"/>' if i % 3 == 1 else '<circle r="4.5"/>')
+            out.append(f'<g transform="translate({_f(x)} {_f(y)}) rotate({_f(angle)})" fill="{fill}" stroke="{p["ink"]}" stroke-width="1.4">{shape}</g>')
+        return f'<g stroke-linejoin="round">{"".join(out)}</g>'
+    if name == 'steam':
+        out = []
+        for i in range(count):
+            x = 100 + (i - (count - 1) / 2) * 22
+            out.append(f'<path d="M{_f(x)} 176q-12-18 0-36t0-36" fill="none" stroke="{color}" stroke-width="2.4" opacity="0">'
+                       f'<animate attributeName="opacity" values="0;.75;0" dur="2.6s" begin="{b + i*.45:.2f}s" repeatCount="indefinite"/>'
+                       f'<animateTransform attributeName="transform" type="translate" values="0 8;0 -10" dur="2.6s" begin="{b + i*.45:.2f}s" repeatCount="indefinite"/></path>')
+        return f'<g stroke-linecap="round">{"".join(out)}</g>'
+    if name == 'shadow':
+        width = float(obj.get('width', 120))
+        return f'<ellipse cx="100" cy="182" rx="{_f(width/2)}" ry="{_f(max(5, width*.06))}" fill="{color}" stroke="none"/>'
+    if name == 'speedlines':
+        out = []
+        for i in range(count):
+            y = 70 + i * 26
+            x = 30 + next(rnd) * 30
+            out.append(f'<path d="M{_f(x)} {_f(y)}h{_f(70 + next(rnd)*60)}" fill="none" stroke="{color}" stroke-width="2.2" stroke-dasharray="{_f(26 + i*8)} 10"/>')
+        return f'<g stroke-linecap="round">{"".join(out)}</g>'
+    raise ValueError(f'Unknown kit motif: {name}')

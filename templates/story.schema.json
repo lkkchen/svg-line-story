@@ -15,8 +15,22 @@
     "schemaVersion": {
       "enum": [
         "1.0",
-        "1.1"
+        "1.1",
+        "1.2"
       ]
+    },
+    "touchRipple": {
+      "type": "boolean",
+      "description": "false turns off the orange ring drawn at every route hit."
+    },
+    "motionStyle": {
+      "enum": ["calm", "punchy"],
+      "description": "Entrance speed. Defaults to the palette's motion."
+    },
+    "waive": {
+      "type": "object",
+      "description": "Strict-validation codes kept on purpose. Key is a code (support, decor, note, ambient, sparse, ...) or 'chapterId:code'; value is the reason shown in the report.",
+      "additionalProperties": {"type": "string", "minLength": 4}
     },
     "theme": {
       "type": "string",
@@ -181,12 +195,17 @@
           },
           {
             "type": "object",
-            "required": [
-              "svg"
+            "anyOf": [
+              {"required": ["svg"]},
+              {"required": ["svgFile"]}
             ],
             "properties": {
               "svg": {
                 "type": "string"
+              },
+              "svgFile": {
+                "type": "string",
+                "description": "SVG fragment file relative to story.json; must stay inside the story folder."
               },
               "anchorLocal": {
                 "type": "array",
@@ -334,18 +353,76 @@
                   "type": "number"
                 },
                 "reveal": {
+                  "description": "Omitted = near: appears as the line tip passes closest to the object.",
                   "oneOf": [
                     {
                       "type": "number"
                     },
                     {
-                      "const": "touch"
+                      "enum": ["touch", "near"]
                     }
                   ]
+                },
+                "nearOffset": {
+                  "type": "number",
+                  "description": "Seconds added to the near reveal time."
                 },
                 "motion": {
                   "type": "string",
                   "enum": ["draw", "pop", "sway", "still"]
+                },
+                "enter": {
+                  "enum": ["fade", "rise", "drop", "slide-left", "slide-right", "pop", "unfold", "none"]
+                },
+                "ambient": {
+                  "oneOf": [
+                    {"$ref": "#/definitions/ambientKind"},
+                    {
+                      "type": "object",
+                      "required": ["kind"],
+                      "properties": {
+                        "kind": {"$ref": "#/definitions/ambientKind"},
+                        "amp": {"type": "number", "exclusiveMinimum": 0},
+                        "period": {"type": "number", "exclusiveMinimum": 0}
+                      }
+                    }
+                  ]
+                },
+                "hero": {
+                  "type": "boolean",
+                  "description": "Marks the chapter's protagonist for validation."
+                },
+                "role": {
+                  "enum": ["decor"],
+                  "description": "Counts the object as decoration rather than a supporting prop."
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Required for the note and tag kit motifs."
+                },
+                "arrow": {
+                  "enum": ["left", "right", "up", "down", "none"]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Palette role for kit motifs: ink, sage, orange, rose, sky or light."
+                },
+                "size": {
+                  "type": "number"
+                },
+                "mono": {
+                  "type": "boolean"
+                },
+                "tilt": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
                 }
               }
             }
@@ -362,6 +439,9 @@
     }
   },
   "definitions": {
+    "ambientKind": {
+      "enum": ["twinkle", "bob", "breathe", "sway", "drift", "spin", "flicker"]
+    },
     "point": {
       "type": "array",
       "items": {

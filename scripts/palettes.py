@@ -18,25 +18,19 @@ ROLES = ('ink', 'sage', 'orange', 'rose', 'sky', 'light')
 # Look package beyond the six role colors. motion is the energy of entrances,
 # finish is how fills are rationed, typeStyle is the headline voice.
 LOOK = {
-    'spring': {'motion': 'calm', 'typeStyle': 'serif titles, loose tracking', 'finish': 'plenty of paper, warm color only in small blocks'},
-    'sea': {'motion': 'calm', 'typeStyle': 'serif titles, loose tracking', 'finish': 'pale color like water, few large flat fills'},
-    'forest': {'motion': 'calm', 'typeStyle': 'serif titles, loose tracking', 'finish': 'leaves use the second fill, accent only for fruit or light'},
-    'dusk': {'motion': 'calm', 'typeStyle': 'serif titles, loose tracking', 'finish': 'little bright color on a lilac ground'},
-    'lantern': {'motion': 'punchy', 'typeStyle': 'heavier serif titles, tighter labels', 'finish': 'accent only on lamps and seals, short entrances'},
-    'snow': {'motion': 'calm', 'typeStyle': 'serif titles, loose tracking', 'finish': 'wide paper, persimmon red only once'},
-    'ink': {'motion': 'calm', 'typeStyle': 'serif titles, even looser tracking', 'finish': 'almost no fill except one seal red'},
-    'night': {'motion': 'calm', 'typeStyle': 'serif titles, loose tracking', 'finish': 'warm-white lines on a dark ground, even less fill'},
-    'citrus': {'motion': 'punchy', 'typeStyle': 'heavier serif titles, tighter labels', 'finish': 'the second fill can be more saturated, pops are quicker'},
-    'blossom': {'motion': 'calm', 'typeStyle': 'serif titles, loose tracking', 'finish': 'pink only for flowers and dots, leaves stay the second fill'},
-    'cafe': {'motion': 'calm', 'typeStyle': 'serif titles, loose tracking', 'finish': 'brown lines, caramel only on a cup rim or a glint'},
-    'cosmos': {'motion': 'calm', 'typeStyle': 'serif titles, loose tracking', 'finish': 'dark ground, stars use the accent'},
+    'spring': {'motion': 'calm', 'typeStyle': 'serif titles, open letter-spacing', 'finish': 'lots of paper, warm color only in small pieces'},
+    'sea': {'motion': 'calm', 'typeStyle': 'serif titles, open letter-spacing', 'finish': 'pale like water, few large flat fills'},
+    'forest': {'motion': 'calm', 'typeStyle': 'serif titles, open letter-spacing', 'finish': 'leaves in the second color, accent only for fruit or light'},
+    'dusk': {'motion': 'calm', 'typeStyle': 'serif titles, open letter-spacing', 'finish': 'little bright color on the lilac paper'},
+    'lantern': {'motion': 'punchy', 'typeStyle': 'heavier serif titles, tight labels', 'finish': 'accent only on lamps and stamps, short entrances'},
+    'snow': {'motion': 'calm', 'typeStyle': 'serif titles, open letter-spacing', 'finish': 'wide paper, persimmon red only once'},
+    'ink': {'motion': 'calm', 'typeStyle': 'serif titles, even more open', 'finish': 'almost no fill except the seal red'},
+    'night': {'motion': 'calm', 'typeStyle': 'serif titles, open letter-spacing', 'finish': 'warm-white lines on a dark paper, even less fill'},
+    'citrus': {'motion': 'punchy', 'typeStyle': 'heavier serif titles, tight labels', 'finish': 'the second color can be richer, entrances quicker'},
+    'blossom': {'motion': 'calm', 'typeStyle': 'serif titles, open letter-spacing', 'finish': 'pink only for flowers and dots, leaves stay the second color'},
+    'cafe': {'motion': 'calm', 'typeStyle': 'serif titles, open letter-spacing', 'finish': 'brown line, caramel only on a rim or a glint'},
+    'cosmos': {'motion': 'calm', 'typeStyle': 'serif titles, open letter-spacing', 'finish': 'dark paper, stars in the accent'},
 }
-
-
-def term_in(text, term):
-    if re.search(r'[A-Za-z]', term):
-        return re.search(r'(?<![A-Za-z])' + re.escape(term) + r'(?![A-Za-z])', text, re.I) is not None
-    return term in text
 
 # The historical V1 set. Built-in motifs keep their authored hex fills only
 # when a story still uses these exact colors on this paper.
@@ -53,85 +47,85 @@ SPRING = {
 
 PALETTES = [
     {
-        'id': 'spring', 'order': 0, 'name': 'Spring', 'surface': 'light',
+        'id': 'spring', 'order': 0, 'name': 'Spring paper', 'surface': 'light',
         'mood': 'cream paper, ink-blue line, sage green and warm apricot',
-        'fits': ['spring', 'seed', 'bloom', 'garden', 'field', 'sprout'],
+        'fits': ['spring', 'seed', 'bloom', 'grow', 'garden', 'field', 'sprout'],
         **{k: SPRING[k] for k in ('paper', *ROLES)},
     },
     {
         'id': 'sea', 'order': 1, 'name': 'Sea salt', 'surface': 'light',
         'mood': 'shallow-sea paper, deep teal line, kelp green and sand gold',
-        'fits': ['sea', 'ocean', 'beach', 'lighthouse', 'shell', 'boat', 'island', 'wave', 'harbor', 'tide'],
+        'fits': ['sea', 'beach', 'lighthouse', 'shell', 'boat', 'island', 'wave', 'harbor', 'tide', 'ocean'],
         'paper': '#F3F7F6', 'ink': '#163E4C', 'sage': '#2F7C78',
         'orange': '#D08948', 'rose': '#F0C4B0', 'sky': '#D5E8E5', 'light': '#E5F0ED',
     },
     {
         'id': 'forest', 'order': 2, 'name': 'Woods', 'surface': 'light',
         'mood': 'leaf paper, pine-soot line, moss green and clay orange',
-        'fits': ['forest', 'woods', 'leaf', 'leaves', 'tree', 'trees', 'moss', 'mushroom'],
+        'fits': ['forest', 'woods', 'leaf', 'tree', 'moss', 'mushroom'],
         'paper': '#F3F0E4', 'ink': '#1E3326', 'sage': '#4F7346',
         'orange': '#C4622E', 'rose': '#E2BC94', 'sky': '#D9E3CE', 'light': '#E7EDDC',
     },
     {
         'id': 'dusk', 'order': 3, 'name': 'Dusk', 'surface': 'light',
-        'mood': 'lilac paper, dusk-purple line, olive second fill and plum pink',
+        'mood': 'lilac paper, dusk-purple line, olive and plum',
         'fits': ['dusk', 'twilight', 'lavender', 'memory', 'purple'],
         'paper': '#F6F1F7', 'ink': '#332C4E', 'sage': '#6E7F62',
         'orange': '#C67B62', 'rose': '#E4B8CC', 'sky': '#E6DCEC', 'light': '#EFE6F1',
     },
     {
-        'id': 'lantern', 'order': 4, 'name': 'Lanterns', 'surface': 'light',
-        'mood': 'warm paper, cinnabar-brown line, bronze second fill and true-red accent',
-        'fits': ['lantern', 'lanterns', 'new year', 'festival', 'reunion'],
+        'id': 'lantern', 'order': 4, 'name': 'Lantern', 'surface': 'light',
+        'mood': 'warm paper, cinnabar line, bronze and a true red accent',
+        'fits': ['lantern', 'festival', 'new year', 'reunion', 'red lamp'],
         'paper': '#FBF3EA', 'ink': '#5C241F', 'sage': '#7A6244',
         'orange': '#E24B32', 'rose': '#F0B39A', 'sky': '#F4E0D0', 'light': '#F7EADF',
     },
     {
         'id': 'snow', 'order': 5, 'name': 'First snow', 'surface': 'light',
-        'mood': 'snow paper, slate-blue line, frost blue and persimmon red',
+        'mood': 'snow paper, slate-blue line, frost blue and persimmon',
         'fits': ['snow', 'winter', 'ice', 'frost', 'cold'],
         'paper': '#F5F8FB', 'ink': '#2C3E52', 'sage': '#6E8EA3',
         'orange': '#E06A4F', 'rose': '#E4D0CB', 'sky': '#E2EDF5', 'light': '#EEF3F7',
     },
     {
         'id': 'ink', 'order': 6, 'name': 'Ink', 'surface': 'light',
-        'mood': 'rice paper, dense ink line, pale ink second fill and one seal red',
-        'fits': ['ink', 'calligraphy', 'brush painting', 'rice paper', 'landscape'],
+        'mood': 'rice paper, dense ink, pale ink and one seal red',
+        'fits': ['ink', 'calligraphy', 'brush painting', 'landscape'],
         'paper': '#F6F3EC', 'ink': '#242422', 'sage': '#7A756C',
         'orange': '#C4312A', 'rose': '#E3D5C8', 'sky': '#EBE6DE', 'light': '#F0EBE4',
     },
     {
-        'id': 'night', 'order': 7, 'name': 'Night voyage', 'surface': 'dark',
-        'mood': 'night paper, warm-white line, moon-teal second fill and amber accent',
-        'fits': ['night', 'midnight', 'after dark', 'night voyage'],
+        'id': 'night', 'order': 7, 'name': 'Night passage', 'surface': 'dark',
+        'mood': 'night paper, warm-white line, moon teal and amber',
+        'fits': ['night', 'midnight', 'evening', 'after dark'],
         'paper': '#17202C', 'ink': '#F3E7D0', 'sage': '#7EAF9E',
         'orange': '#E3A45A', 'rose': '#D9A898', 'sky': '#243246', 'light': '#1E2A3A',
     },
     {
         'id': 'citrus', 'order': 8, 'name': 'Citrus', 'surface': 'light',
-        'mood': 'warm-white paper, olive line, bright leaf green and citrus orange',
-        'fits': ['summer', 'sunlight', 'lemon', 'orange', 'citrus', 'fruit'],
+        'mood': 'warm white paper, olive line, bright leaf and orange',
+        'fits': ['summer', 'sun', 'lemon', 'orange', 'citrus', 'fruit'],
         'paper': '#FFF8EE', 'ink': '#2E3A22', 'sage': '#6E9A32',
         'orange': '#F0841E', 'rose': '#F6C896', 'sky': '#F6E6C4', 'light': '#FBF3DE',
     },
     {
         'id': 'blossom', 'order': 9, 'name': 'Blossom', 'surface': 'light',
-        'mood': 'pale blossom paper, plum-brown line, young leaf green and cherry pink',
-        'fits': ['cherry', 'blossom', 'peach blossom', 'love', 'pink'],
+        'mood': 'pale blossom paper, plum-brown line, new leaf and pink',
+        'fits': ['cherry', 'blossom', 'peach', 'love', 'pink'],
         'paper': '#FFF6F6', 'ink': '#5A3140', 'sage': '#8EAA8C',
         'orange': '#E06B86', 'rose': '#F6C2C8', 'sky': '#F8E4E6', 'light': '#FDEEEE',
     },
     {
         'id': 'cafe', 'order': 10, 'name': 'Cafe', 'surface': 'light',
-        'mood': 'coffee paper, deep brown line, olive second fill and caramel',
-        'fits': ['coffee', 'cafe', 'bookstore', 'reading', 'bread', 'tea'],
+        'mood': 'coffee paper, deep brown line, olive and caramel',
+        'fits': ['coffee', 'cafe', 'bookshop', 'reading', 'bread', 'tea'],
         'paper': '#F6EFE6', 'ink': '#3A291F', 'sage': '#6F7D52',
         'orange': '#C47A3A', 'rose': '#E4C2A4', 'sky': '#EFE2D2', 'light': '#F4EBDF',
     },
     {
         'id': 'cosmos', 'order': 11, 'name': 'Star sea', 'surface': 'dark',
-        'mood': 'night-sky paper, starlight-white line, vine purple and star gold',
-        'fits': ['star', 'stars', 'cosmos', 'galaxy', 'space', 'rocket', 'night sky'],
+        'mood': 'night-sky paper, starlight line, vine purple and star gold',
+        'fits': ['star', 'stars', 'universe', 'galaxy', 'space', 'rocket'],
         'paper': '#141628', 'ink': '#E8E3F6', 'sage': '#9A9AD4',
         'orange': '#F0B14E', 'rose': '#D4A8C8', 'sky': '#262844', 'light': '#1C1E36',
     },
@@ -210,34 +204,38 @@ def _distance(a, b):
     return total ** 0.5
 
 
+def term_in(term, text):
+    return re.search(r'\b' + re.escape(term) + r'\b', text, re.IGNORECASE) is not None
+
+
 def suggest(topic, limit=5):
     text = topic.strip()
     if not text:
         raise ValueError('Theme cannot be empty')
     ranked = []
     for item in PALETTES:
-        hits = [term for term in item['fits'] if term_in(text, term)]
+        hits = [term for term in item['fits'] if term_in(term, text)]
         ranked.append((sum(len(term) for term in hits), item['order'], item, hits))
     ranked.sort(key=lambda row: (-row[0], row[1]))
     if ranked[0][0] == 0:
         note = 'open'
-        picked = [(resolve_palette('spring'), 'The theme has no clear place or season, so Spring is the steady choice')]
+        picked = [(resolve_palette('spring'), 'No clear place or season in the theme. Spring paper is the safe first choice')]
     else:
         note = 'matched'
         picked = []
         for score, _order, item, hits in ranked:
             if score <= 0 or len(picked) >= 3:
                 break
-            picked.append((_with_look(item), 'The theme contains ' + ', '.join(hits[:3])))
+            picked.append((_with_look(item), 'The theme contains "' + '", "'.join(hits[:3]) + '"'))
     have = {item['id'] for item, _why in picked}
     if not have & {'night', 'cosmos'}:
-        prefer = 'cosmos' if any(term_in(text, word) for word in ('star', 'stars', 'cosmos', 'galaxy', 'space')) else 'night'
-        picked.append((resolve_palette(prefer), 'A dark alternative, set apart from the light papers'))
+        prefer = 'cosmos' if any(term_in(word, text) for word in ('star', 'stars', 'universe', 'galaxy', 'space')) else 'night'
+        picked.append((resolve_palette(prefer), 'A dark alternative, set apart from light paper'))
         have.add(prefer)
     rest = [_with_look(item) for item in PALETTES if item['id'] not in have]
     while len(picked) < limit and rest:
         nxt = max(rest, key=lambda item: min(_distance(item, chosen) for chosen, _why in picked))
-        picked.append((nxt, 'Its hue sits farther from the sets above'))
+        picked.append((nxt, 'Further in hue from the sets above'))
         rest = [item for item in rest if item['id'] != nxt['id']]
     choices = []
     for index, (item, because) in enumerate(picked[:limit]):
@@ -342,14 +340,14 @@ def gif_slots(token='spring'):
 
 def _format_choice(index, item):
     mark = ' · recommended' if item['recommended'] else ''
-    swatch = ' '.join(f"{label} {item[key]}" for label, key in (('paper', 'paper'), ('line', 'ink'), ('second', 'sage'), ('accent', 'orange')))
+    swatch = ' '.join(f"{label} {item[key]}" for label, key in (('paper', 'paper'), ('ink', 'ink'), ('second', 'sage'), ('accent', 'orange')))
     look = f"motion {item.get('motion', 'calm')} · {item.get('finish', '')}"
-    return f"{index}. {item['name']} {item['id']}{mark}\n   {item['mood']}\n   Why: {item['because']}\n   {look}\n   {swatch}"
+    return f"{index}. {item['name']} {item['id']}{mark}\n   {item['mood']}\n   why: {item['because']}\n   {look}\n   {swatch}"
 
 
 def main():
     parser = argparse.ArgumentParser(description='List or suggest SVG scroll palettes')
-    parser.add_argument('--suggest', metavar='THEME', help='Offer 5 palettes for a theme. The first is the recommendation.')
+    parser.add_argument('--suggest', metavar='THEME', help='Offer 5 palettes for a theme. The first is the recommendation')
     parser.add_argument('--list', action='store_true', help='List every palette')
     parser.add_argument('--json', action='store_true', help='Print JSON')
     args = parser.parse_args()
@@ -360,9 +358,9 @@ def main():
             return
         print(f"Theme: {result['topic']}")
         if result['note'] == 'open':
-            print('No obvious scene color. The first set is the steady recommendation. The later sets sit farther away.')
+            print('No obvious scene color. The first set is the safe recommendation. The later sets differ more.')
         else:
-            print('The first set fits this theme most closely.')
+            print('The first set fits this theme best.')
         print()
         for index, item in enumerate(result['choices'], start=1):
             print(_format_choice(index, item))
@@ -376,7 +374,7 @@ def main():
         parser.error('pass --suggest THEME or --list')
     for item in rows:
         print(f"{item['name']} ({item['id']}) · {item['mood']}")
-        print(f"  paper {item['paper']}  line {item['ink']}  second {item['sage']}  accent {item['orange']}")
+        print(f"  paper {item['paper']}  ink {item['ink']}  second {item['sage']}  accent {item['orange']}")
 
 
 if __name__ == '__main__':

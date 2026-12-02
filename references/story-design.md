@@ -1,68 +1,100 @@
 # Story design: from a theme to a spatial scroll
 
+The full sample plan is `examples/golden/PLAN.md`. The finished data is `examples/golden/story.json`. Read the sample once, then write your own.
+
 ## The input stays small
 
-The theme is required. If length, tone, or audience are not specified, use the baseline: 3 chapters / 32 seconds / 750 × 4050 / hand-drawn line art / portrait first. After the user gives a theme, hand over the story plan: palette, narrative arc, what the line means, the opening object, the material list, and a three-chapter storyboard. Do not write `story.json` and do not compile before the user confirms. "You decide," "just do it," and "whatever" only choose the recommended palette and arc inside the plan. They do not skip showing the plan. Start only after the user has seen the plan and says "go ahead" or an equivalent confirmation. Do not add a questionnaire beyond that.
+The theme is required. If length, tone, or audience are not given, use the baseline: 3 chapters / about 32 seconds / 750 × about 4100 / hand-drawn line / vertical first. After the user gives a theme, hand over the story plan: palette, arc, the line's metaphor, the opening object, the material list, and a three-chapter storyboard. Do not write `story.json` and do not compile before they confirm. "You decide", "just do it", and "whatever" only pick the recommended palette and arc. They do not skip showing the plan. Production starts when they have seen the plan and say "go ahead" or a clear yes. Do not send a questionnaire beyond that.
 
-## Gather materials before the storyboard
+## Step 1: gather material first
 
-A thin story is usually a story with nothing concrete to draw or write. Before you draw, list 8–12 materials, numbered. Later chapters pull from those numbers.
+A thin story usually means there is nothing concrete to draw or write. Before drawing, list 8–12 numbered pieces of material. The storyboard pulls from those numbers.
 
-| A real material | Not a material |
+| Good material | Not material |
 |---|---|
-| "the seventh year of Jianxing," Changban Slope, the child in his arms, one silver spear | brave, loyal, a legendary life |
-| ENIAC in 1946, a room of vacuum tubes, a punched card | technological progress, changing the world |
-| a breakfast stall at four in the morning, steam from a basket, two coins for one fried dough stick | street life, warmth, ordinary beauty |
+| "the seventh year of Jianxing", Changban, the child in his arms, a silver spear | courage, loyalty, a legendary life |
+| ENIAC in 1946, a room of vacuum tubes, punched cards | progress, changing the world |
+| a breakfast stall at four in the morning, steam from the baskets, a fried dough stick for two yuan | atmosphere, warmth, ordinary beauty |
+| a Butterfly-brand sewing machine, one hundred forty-six yuan, the third patch on a cuff | family, company, the years |
 
-Each chapter uses at least 2: one in the title or caption, one as a supporting object or a small annotation on screen. The whole scroll uses more than 6. Keep the unused ones. When step 6 finds an empty stretch, fill it from this list.
+Cover at least three of these four: **a specific person** (who, how old, a name or a role), **an object you can draw**, **a number or a year**, **a quoted line or a sound**. Each chapter uses at least two: one in the title or the caption, one as a supporting object or a small note. Use more than six across the scroll. Keep the rest. When step 6 finds an empty stretch, fill it from what is left.
 
-## Choose the arc, then write the three chapters
+## Step 2: pick one metaphor out of three
 
-`scripts/arcs.py` only has skeletons that fit a scroll. Ad arcs that push a pain point or end on a call to action are not in it.
+"What is the line?" decides whether the piece looks like anything. Do not keep the first idea. Write 3 candidates. Score each 0–2 on the four tests below. Take the highest. If the top score is under 6, think again.
 
-| id | When to use it | What the three chapters mean on the line |
+| Test | 2 points | 0 points |
 |---|---|---|
-| `three_act` | When there is no more specific skeleton | Cause → turn → echo. The line completes one change, and the ending returns to the opening feeling |
-| `timeline` | History, change, growing up, a life | Start → passing through → this moment. The line only goes forward. No flashback |
-| `man_in_hole` | Standing up again after failure, getting lost, or a loss | Steady → the fall → climbing out. The line sinks first, then rises higher than the start |
-| `myth_buster` | Correcting a misconception | What people think → not so → therefore. The line passes through something that looks true, then turns toward the real cause |
-| `how_it_works` | How one thing happens | First sight → the middle step → so this is why. The line follows the real order |
+| **The line can change** | The line is a physical thing in the story: sewing thread, a kite string, a rail, a phone line, a river, a vein, a fiber | The line only "stands for time" or "stands for fate" |
+| **Each chapter is a different thing** | Each chapter turns the line into something new: thread on a spool → a stitch → the eye of a needle | All three chapters are "a line going down" |
+| **It uses the material** | The objects the line hits are on the material list | The line hits a cloud, a star, a heart |
+| **The ending can return** | The last beat returns to an object or an action from chapter one | The ending only repeats the theme name |
+
+A contrast:
+
+| Theme | Weak metaphor | Strong metaphor |
+|---|---|---|
+| Grandmother's sewing machine | A timeline: 1983 → 2008 → 2026 | Sewing thread: spool → the stitch on a uniform → the needle's eye in my hand |
+| A first ride on a green train | A line toward the distance | The rail → the punched line on a ticket → a scarf waving on the platform |
+| Programmer's Day | The journey of a line of code | A network cable → traces on a board → the cursor in a chat |
+| A letter by the sea | A blue line | The fold of an envelope → ripples → the lighthouse beam |
+
+One column of the storyboard is **what the line becomes in this chapter**. It passes only when the three chapters name three different things.
+
+## Step 3: choose an arc
+
+`scripts/arcs.py` only has skeletons that fit a long scroll. Advertising pain and a call to action are not in it.
+
+| id | When | What the three chapters mean on the line |
+|---|---|---|
+| `three_act` | No more specific skeleton | Cause → turn → echo. The line changes once. The ending returns to the opening mood |
+| `timeline` | History, change, growing up, a life | Start → along the way → now. The line only moves forward. No flashback |
+| `man_in_hole` | Standing up again after failure, getting lost, or a loss | Steady → the fall → climbing out. The line sinks, then rises higher than the start |
+| `myth_buster` | Correcting a mistake | People think → actually not → therefore. The line first passes an object that looks true, then turns toward the real cause |
+| `how_it_works` | How one thing happens | First you see it → the middle step → so that is why. The line follows the real order |
 | `story_spine` | An ordinary day rewritten by one event | Every day → until one day → from then on |
 
-Write the choice into `arc` on `story.json`. Each chapter gets `role`, `emphasis`, and `motion`. The next two sections say what those mean. `plan_story.py --arc` fills the three fields. You still rewrite the prose.
+Write the chosen id into `arc` on `story.json`. Each chapter gets `role`, `emphasis`, and `motion`. `plan_story.py --arc` fills those three. The words still have to be rewritten.
 
-One `storyBeat` per chapter says: where the line comes from → what it hits → what that triggers → where it goes next.
+Each chapter's storyBeat says, in one sentence: where the line comes from → what it hits → what that triggers → where it goes next.
 
-## The first screen is a hook
+## The first screen is the hook
 
-Do not title the first chapter with a warm-up such as "a line sets out." The first screen has to tell the promise or the turn, for example "this letter will drift to the lighthouse," not "there is a letter by the sea." The line grows from **the first object in this piece that matters to the plot**: an envelope, a seed, a lamp, a ticket stub, a railroad tie. The pencil in `examples/spring/` belongs only to that "it starts with a mark" sample. A new story does not get a `pencil` by default, and it does not say "the brush comes down." Use a pencil only when the theme itself is drawing, making a mark, or spring stationery. For how many concrete objects belong in one chapter, look at any chapter of `examples/1024/story.json`, not at its total chapter count. The ending returns to an object or a sentence from the first chapter. It does not repeat the theme's name.
+Do not title chapter one "a line sets off". The first screen states the promise or the turn. "The heaviest thing in the dowry is a sewing machine" is a hook. "Grandmother had a sewing machine" is not. The line grows out of **the first object that matters in this story**: a spool, an envelope, a seed, a lamp, a ticket stub. The pencil in `examples/spring/` belongs only to that "it starts with a stroke" sample. A new story does not get a default `pencil`, and it does not say "the brush falls". The ending returns to an object or a sentence from chapter one. It does not repeat the theme name.
+
+## Each chapter hides one small surprise
+
+Three chapters of "the line hits an object → the object appears" stay flat. Hide one detail the reader did not expect, drawn into the object or written on a note: the gold-stamped word Butterfly on the machine head, "Class 3 (2)" on a name tape, the reading glasses on the video call. It usually comes from the most specific line on the material list.
 
 ## A new event every 3–5 seconds
 
-A chapter is about 10 seconds. Each chapter has at least two hits: the line meets the hero, then 3–5 seconds later it meets another object, or the hero finishes the second half of a motion. Do not let one object enter and then hold the whole chapter. The transition is still the continuous tangent of the same line. Do not hard-cut.
+A chapter is about 10 seconds. Each chapter has at least two triggers: the line hits one object, then 3–5 seconds later it hits another, or the hero finishes the second half of its action. Between triggers, side objects appear as the line passes (that is the default when `reveal` is omitted). Do not let one entrance sit still for the whole chapter. The transition is still the continuous tangent of the same line. Do not hard-cut.
 
-## Neighboring heroes change motion
+## Motion has three layers
 
-There are only four motions: `draw` grows along the line, `pop` pops and overshoots once then stops, `sway` swings once then stops, `still` only fades in. The last chapter of the piece is `still`, so the stop is saved for the return. Neighboring heroes do not share a motion.
+| Layer | Who | How it moves | How to write it |
+|---|---|---|---|
+| Hero action | The hero of the chapter | A named action, once, then it stops | The chapter `motion`: `draw` / `pop` / `sway` / `still`, drawn into the hero fragment |
+| Entrance | Every object | A direction as it appears: rise, drop, slide, pop, unfold | The object's `enter`. If omitted, the compiler picks a default from the object type |
+| Ambient | 1–2 side objects or decorations per chapter | A small loop: twinkle, bob, sway, spin, flicker | The object's `ambient`, or `sparkles` / `steam`. The ceiling is 4 per chapter |
 
-The real motion of a built-in object is `MOTIF_MOTION` in `scripts/motifs.py`. A flower is `pop`, a sprout is `draw`, a boat and a butterfly are `sway`, and most of the rest are `still`. If the chapter's `motion` does not match the built-in object, write `customMotifs` for that beat. Do not pretend the built-in drawing will change motion. The scale overshoot stops at `1.06–1.08` and returns to `1`. Do not shrink past the end size. `pop` and `sway` ease in on a spline. The markup is in `references/vector-art.md`. A later part of the same object is 0.15–0.4 seconds after the body.
+There are only four hero actions. Neighbors do not share one. The last chapter of the piece is `still`, so the stop belongs to the return. Built-in motions are `MOTIF_MOTION` in `scripts/motifs.py`. If the chapter `motion` disagrees with the built-in object, draw that beat as `customMotifs`. A scale overshoot stops at `1.06–1.08`, then settles to `1`. Later parts of the same object arrive 0.15–0.4 seconds after the body. The writing is in `references/vector-art.md` and `references/motif-cookbook.md`.
 
-The one continuous line is the moving subject that crosses the whole scroll. Do not add another character that flies across the frame in every chapter. The same rule is for GIFs: a `calm` palette usually has 0–1, a `punchy` palette may add one short spark on the beat the theme turns on. Not every chapter.
+## One palette, a different lead color each chapter
 
-## One palette, a different hero color each chapter
+The paper color never changes. Do not paint a backdrop per chapter. `emphasis` decides who holds the color: the hero's fill uses that role, and the other objects recede into `light` / `sky` / `rose`. Neighbors do not emphasize the same role. The orange traveling dot is the only mark in the whole scroll that means "this is happening now".
 
-The paper color never changes. Do not lay a ground block in every chapter. `emphasis` decides who owns the color in this chapter: the hero fill uses that role color, and the other objects fall back to a paler `light` / `sky`. The narrative arc gives the recommended order. A common one is second fill → accent → line color. Neighboring chapters do not emphasize the same role. The orange traveling dot is the only mark in the whole scroll that means "this is happening now." Do not add another moving highlight on a supporting object.
+## Layout: density and left/right
 
-## The rhythm of the eye
-
-- A vertical length of 1200–1600 design units per chapter is a good range. Inside a chapter, vary the density: a tight cluster around the hero (hero + close parts + shadow + a small annotation), and between clusters a stretch that is only the main line and ornaments. Any 1000 design units of height needs at least 5 objects (type does not count).
-- Each chapter has at least 1 hero + 3 supporting objects + 4 small ornaments + 1 small annotation. That is the floor. A small ornament is a tuft of grass, a star dot, a scrap of paper, a ground shadow, steam, or a speed line, about 20–60 design units, scattered on both sides of the main line so the journey is not empty.
-- Leave some journey before the main drawing, so the viewer is led downward. A key beat appears somewhere the eye can find.
-- Let the curve alternate left and right, but not as a mechanical zigzag. A local loop is allowed. Transitions use a continuous tangent. A `timeline` line folds back rarely. Chapter two of `man_in_hole` sinks clearly.
-- Keep type 70–100 design units away from the path. A headline is about 2–6 words per line. A caption is 2 lines. The palette's `typeStyle` decides whether the title is loose or a little heavy. Do not switch to another font family.
+- Each chapter is 900–1300 design units tall. The main line's vertical span stays under 1500.
+- Make density inside the chapter: a tight cluster around the hero (hero + the things it holds + a shadow + a small note), and a stretch between clusters that is only the line and a decoration. Any 1000 design units of height hold at least 5 objects (type does not count).
+- The floor is 1 hero + 3 supporting objects + 2 decoration groups + 1 small note. Decorations use `tufts` / `sparkles` / `confetti` / `steam` / `shadow` / `speedlines`. Notes use `note` / `tag`.
+- **Alternate sides.** Title on the left, hero and line on the right, then the reverse. Do not stick every object to one side of the line.
+- **Three sizes.** Hero `scale` 1.3–1.6, support 0.5–0.9, decoration 0.4–0.6.
+- Keep type at least 70 design units off the path. Each headline line must stay on the page: `labelAt.x` plus the text width stays under 720. Captions are 2 lines. The main title stays inside the title column (about 9 full-width characters, or the same width in Latin).
 
 ## Storyboard checklist
 
-A scene must include: `role`, `storyBeat`, `headline`, `caption`, `emphasis`, `motion`, the hero drawing, a specific local anchor, at least two route hits, a concrete animation after the trigger, the direction it enters from, at least 2 material numbers, more than 3 supporting objects, more than 4 small ornaments, and at least 1 small annotation.
+A scene must have: `role`, `storyBeat`, `headline`, `caption`, `emphasis`, `motion`, the hero drawing, a specific local anchor, at least two route hits, a concrete animation after the hit, what the line becomes in this chapter, at least 2 material numbers, 3 or more supporting objects, 2 or more decoration groups, at least 1 small note, and 1–2 ambient motions.
 
-Before you hand the idea to the program, check: if every drawing is hidden and only the line remains, does it still look as if it is going somewhere in the next chapter? If the main line is hidden, are the drawings just a random pile? If either answer is no, rewrite the story.
+Before you hand the idea to the program, check: if every drawing is hidden and only the line remains, does it still look like it is going somewhere in the next chapter? If the line is hidden, are the drawings just a random pile? If either answer is no, change the story.

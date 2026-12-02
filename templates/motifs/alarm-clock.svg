@@ -1,0 +1,12 @@
+<ellipse cx="100" cy="186" rx="56" ry="6" fill="{{light}}" stroke="none"/>
+<path d="M66 162L52 184M134 162L148 184" fill="none" stroke-width="4"/>
+<path d="M44 52A26 26 0 0 1 82 30Z" fill="{{orange}}" stroke-width="3"/>
+<path d="M156 52A26 26 0 0 0 118 30Z" fill="{{orange}}" stroke-width="3"/>
+<path d="M100 40V30M92 30h16" fill="none" stroke-width="3"/>
+<circle cx="100" cy="108" r="64" fill="{{rose}}" stroke-width="3.2"/>
+<circle cx="100" cy="108" r="50" fill="{{paper}}" stroke-width="2.2"/>
+<path d="M100 64v8M100 144v8M56 108h8M136 108h8" fill="none" stroke-width="2.2"/>
+<path d="M100 108V136M100 108L82 92" fill="none" stroke-width="3"/>
+<circle cx="100" cy="108" r="4" fill="{{orange}}" stroke-width="1.4"/>
+<text x="86" y="92" font-size="12" font-family="Menlo, Consolas, monospace" fill="{{ink}}" stroke="none">6:30</text>
+<path d="M28 40l-12-8M24 62H8M172 40l12-8M176 62h16" fill="none" stroke="{{orange}}" stroke-width="2.4"/>

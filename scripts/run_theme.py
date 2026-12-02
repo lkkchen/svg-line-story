@@ -7,11 +7,11 @@ from compile_story import build
 from validate_story import validate
 
 def main():
-    p=argparse.ArgumentParser(description='One theme -> a 3-chapter SVG scroll starter (offline template). The agent can keep writing.')
-    p.add_argument('theme',help='For example: a letter by the sea')
-    p.add_argument('--palette',help='Palette id or English name, for example sea / Sea salt. Omit to keep Spring.')
-    p.add_argument('--arc',help='Arc id or English name, for example timeline / Timeline. Omit to suggest one from the theme.')
-    p.add_argument('--output','-o',default='work/generated',help='Output directory. Default: work/generated')
+    p=argparse.ArgumentParser(description='One theme -> a 3-chapter SVG scroll scaffold (offline template). The agent keeps authoring.')
+    p.add_argument('theme',help='for example: a letter by the sea')
+    p.add_argument('--palette',help='Palette id or name, for example sea / Sea salt. Defaults to spring paper')
+    p.add_argument('--arc',help='Arc id or name, for example timeline / Timeline. Defaults to a suggestion')
+    p.add_argument('--output','-o',default='work/generated',help='Output directory, default work/generated')
     a=p.parse_args(); dest=Path(a.output)
     dest.mkdir(parents=True,exist_ok=True)
     content=plan(a.theme, palette=a.palette, arc=a.arc)
